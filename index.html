@@ -379,6 +379,7 @@ function applyLang(){
   document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
   $('langb').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'+esc((LANGS.find(x=>x[0]===L)||['','Deutsch'])[1]);
   $('langb').setAttribute('aria-label',t('lang'));
+  $('undo').setAttribute('aria-label',((I[HL]||I.de).undo)||I.de.undo);
 }
 function showLang(first){
   if(!LG)document.querySelector('#lang p').textContent=LANGS.filter(([c])=>!BASE[c]).map(([c])=>I[c].lang).join(' · ');
