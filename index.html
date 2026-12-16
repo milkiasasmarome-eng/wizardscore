@@ -216,6 +216,26 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 .end li{display:flex;align-items:center;gap:10px;background:#ffffff12;border-radius:12px;padding:8px 12px}
 .end li b{margin-inline-start:auto;font-family:Outfit,Inter,sans-serif;font-size:18px}
 .ask2{display:grid;gap:8px;margin-top:14px}
+.tb{margin-top:14px;background:var(--soft);border-radius:18px;padding:14px;display:grid;gap:12px}
+.tbq{margin:0;font-weight:600}
+.tbg{display:grid;gap:6px}
+.tb .chips button{min-height:44px;background:var(--card)}
+.tb .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tbr{display:grid;gap:8px;justify-items:center;text-align:center;padding-top:2px}
+.tbrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.tbrow b{font-weight:700}
+.tbsub{font-weight:700}
+.coin{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0bf,var(--gold) 58%,#c98a12);color:#5a3a00;font:700 17px/1 Outfit,Inter,sans-serif;box-shadow:0 10px 22px -10px #c98a12,inset 0 0 0 4px #ffffff66}
+.die svg{width:78px;height:78px;display:block;filter:drop-shadow(0 8px 14px #1b0f2e44)}
+.tbl{margin:0;font:700 20px/1.25 Outfit,Inter,sans-serif;color:var(--bad)}
+.tbr.an .coin{animation:flip 1s cubic-bezier(.3,.6,.3,1) both}
+.tbr.an .coin span{animation:show 1s step-end both}
+.tbr.an .die{animation:tumble .95s cubic-bezier(.3,.6,.3,1) both}
+.tbr.an .tbrow,.tbr.an .tbl,.tbr.an .tbsub,.tbr.an .tbn{animation:rise .35s ease-out both}
+.btn.lose{box-shadow:0 0 0 3px var(--gold),0 8px 20px -8px #ff5a4eaa}
+@keyframes flip{0%{transform:rotateY(0) scale(.6)}60%{transform:rotateY(1260deg) scale(1.15)}100%{transform:rotateY(1440deg) scale(1)}}
+@keyframes show{0%{opacity:0}100%{opacity:1}}
+@keyframes tumble{0%{transform:rotate(0) scale(.4);opacity:0}70%{transform:rotate(700deg) scale(1.12);opacity:1}100%{transform:rotate(720deg) scale(1)}}
 .fire{margin-inline-start:4px;vertical-align:middle;display:inline-flex;align-items:center;gap:2px;font:700 13px/1 Outfit,Inter,sans-serif;color:#ff7a1a;background:light-dark(#fff1e4,#3d2412);border-radius:999px;padding:4px 7px 4px 5px}
 .fire svg{width:14px;height:14px;fill:currentColor}
 .sp{position:absolute;inset:0;pointer-events:none}
@@ -476,6 +496,67 @@ function statsHTML(rank){
       <dt>${esc(t('st_streak'))}</dt><dd>${longest(i)}</dd></dl></div>`}).join('');
   return `<div class="panel stats"><h2 style="font-size:24px">${esc(t('stats_t'))}</h2><div class="sg">${cards}</div></div>`;
 }
+let TB=null;
+const rnd=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}};
+const HANDS=['✊','✋','✌️'],PIP={1:[[50,50]],2:[[29,29],[71,71]],3:[[27,27],[50,50],[73,73]],4:[[29,29],[71,29],[29,71],[71,71]],5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[29,25],[71,25],[29,50],[71,50],[29,75],[71,75]]};
+const dieSVG=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="20" fill="#fff" stroke="#d9cfe4" stroke-width="3"/>${PIP[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1d1426"/>`).join('')}</svg>`;
+function lowsNow(){const A=act(),tot=totals(),low=Math.min(...A.map(i=>tot[i]));return{low,lows:A.filter(i=>tot[i]===low)}}
+function tbRun(m,lows){
+  const T={key:TB.key,m,rows:[],lose:null,anim:true};
+  if(m==='hits'){
+    const st=lows.map(i=>{let h=0,l=-1;S.rounds.forEach((rd,k)=>{if(hit(rd,i)){h++;l=k}});return{i,h,l}});
+    const mh=Math.min(...st.map(x=>x.h));let c=st.filter(x=>x.h===mh);const byLast=c.length>1&&mh>0;
+    if(byLast){const ml=Math.min(...c.map(x=>x.l));c=c.filter(x=>x.l===ml)}
+    T.rows=[st.map(x=>[x.i,byLast&&x.h===mh?t('tb_hl',{n:x.h,r:x.l+1}):t('tb_hn',{n:x.h})])];
+    if(c.length===1)T.lose=c[0].i;else T.note=t('tb_hsame');
+  }else if(m==='coin'){
+    const f=rnd(2);T.kind='coin';T.big=f?t('tb_tails'):t('tb_heads');
+    T.rows=[[[lows[0],t('tb_heads')],[lows[1],t('tb_tails')]]];T.lose=lows[f?0:1];
+  }else if(m==='dice'&&lows.length===2){
+    const d=rnd(6)+1;T.kind='die';T.big=d;T.sub=d+' · '+(d%2?t('tb_odd'):t('tb_even'));
+    T.rows=[[[lows[0],t('tb_even')],[lows[1],t('tb_odd')]]];T.lose=d%2?lows[0]:lows[1];
+  }else{
+    let pool=[...lows],g=0;
+    while(pool.length>1&&g++<60){
+      const v=pool.map(()=>m==='rps'?rnd(3):rnd(6)+1);
+      T.rows.push(pool.map((i,k)=>[i,m==='rps'?HANDS[v[k]]:'🎲 '+v[k]]));
+      if(m==='rps'){const u=[...new Set(v)];if(u.length!==2)continue;const lo=(u[0]-u[1]+3)%3===1?u[1]:u[0];pool=pool.filter((i,k)=>v[k]===lo)}
+      else{const mn=Math.min(...v);pool=pool.filter((i,k)=>v[k]===mn)}
+    }
+    if(pool.length===1)T.lose=pool[0];
+  }
+  return T;
+}
+function tbHTML(lows){
+  const two=lows.length===2,b=(m,ic,l)=>`<button data-tb="${m}" aria-pressed="${TB.m===m}"><span aria-hidden="true">${ic}</span> ${esc(l)}</button>`;
+  let h=`<div class="tb"><p class="tbq">${esc(t('tie'))}</p>
+    <div class="tbg"><small class="m">${esc(t('tb_fair'))}</small><div class="chips">${b('hits','🎯',t('tb_hits'))}</div></div>
+    <div class="tbg"><small class="m">${esc(t('tb_luck'))}</small><div class="chips">${two?b('coin','🪙',t('tb_coin')):''}${b('dice','🎲',t('tb_dice'))}${b('rps','✌️',t('tb_rps'))}</div></div>`;
+  if(TB.m){
+    const an=TB.anim,base=an&&TB.kind?1:0,rows=TB.rows.slice(-6),dl=x=>an?` style="animation-delay:${x.toFixed(2)}s"`:'';
+    TB.anim=false;
+    h+=`<div class="tbr${an?' an':''}" aria-live="polite">`;
+    if(TB.kind==='coin')h+=`<div class="coin"><span>${esc(TB.big)}</span></div>`;
+    if(TB.kind==='die')h+=`<div class="die">${dieSVG(TB.big)}</div><div class="tbsub"${dl(base)}>${esc(TB.sub)}</div>`;
+    h+=rows.map((row,k)=>`<div class="tbrow"${dl(base+k*.35)}>${row.map(([i,v])=>`<span>${esc(S.players[i])} <b>${esc(v)}</b></span>`).join('')}</div>`).join('');
+    const fin=base+rows.length*.35;
+    h+=TB.lose!=null?`<p class="tbl"${dl(fin)}>${esc(t('tb_lose',{name:S.players[TB.lose]}))}</p>`:TB.note?`<p class="m tbn"${dl(fin)}>${esc(TB.note)}</p>`:'';
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function renderDecide(){
+  const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,final=done&&(S.ended||A.length<3),show=done&&!final;
+  $('decide').hidden=!show;if(!show){TB=null;return}
+  const {low,lows}=lowsNow(),k=A.length-1,nr=Math.floor((S.deck-(S.res||0))/k),key=S.rounds.length+':'+lows.join(',');
+  if(!TB||TB.key!==key)TB={key};
+  const tb=lows.length>1?tbHTML(lows):'';
+  $('decide').innerHTML=`<h2 style="font-size:24px">${esc(t('dec_t',{r}))}</h2>
+      <p style="margin:8px 0 0;font-weight:600">${esc(t('dec_q'))}</p>
+      <small class="m">${esc(t('dec_i',{k,d:S.deck,nr}))}</small>${tb}
+      <div class="ask2">${lows.map(i=>`<button class="btn${TB.lose===i?' lose':''}" data-x="${i}">${esc(t('dec_o',{name:S.players[i],p:low}))}</button>`).join('')}
+      <button class="ghost" data-x="end">${esc(t('endgame'))}</button></div>`;
+}
 function renderPlay(){
   $('setup').hidden=true;$('play').hidden=false;
   const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,tot=totals();
@@ -497,15 +578,7 @@ function renderPlay(){
     const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t);
     $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div><div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol><button class="btn" id="shareb" style="margin-top:18px;max-width:340px">${esc(t('share'))}</button></div>`+statsHTML(rank);
   }else $('endbox').innerHTML='';
-  $('decide').hidden=!(done&&!final);
-  if(done&&!final){
-    const low=Math.min(...A.map(i=>tot[i])),lows=A.filter(i=>tot[i]===low),k=A.length-1,nr=Math.floor((S.deck-(S.res||0))/k);
-    $('decide').innerHTML=`<h2 style="font-size:24px">${esc(t('dec_t',{r}))}</h2>
-      <p style="margin:8px 0 0;font-weight:600">${esc(t('dec_q'))}</p>
-      <small class="m">${esc(t('dec_i',{k,d:S.deck,nr}))}</small>
-      <div class="ask2">${lows.map(i=>`<button class="btn" data-x="${i}">${esc(t('dec_o',{name:S.players[i],p:low}))}</button>`).join('')}
-      <button class="ghost" data-x="end">${esc(t('endgame'))}</button></div>${lows.length>1?`<small class="m" style="margin-top:6px">${esc(t('tie'))}</small>`:''}`;
-  }
+  renderDecide();
   if(!done){
     const cc=curCloud(),dl=A[(r-1)%A.length];
     $('etitle').textContent=r===1?t('et1'):t('etn',{r});
@@ -545,6 +618,8 @@ $('save').onclick=()=>{const A=act();S.rounds.push({b:S.players.map((_,i)=>A.inc
    toast(sks.length?stk(S.players[sks[0][0]],sks[0][1]):hs.length?t('hits',{names:hs.map(i=>S.players[i]).join(', ')}):t('nohit'))}
  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 $('decide').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tb){TB=tbRun(b.dataset.tb,lowsNow().lows);renderDecide();return}
+  TB=null;
   if(b.dataset.x==='end')S.ended=true;else{S.out.push({i:+b.dataset.x,at:S.rounds.length,ex:S.extra||0});S.extra=0;resetRound()}
   save();renderPlay();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 $('rm').onclick=()=>{if(maxR()>Math.max(1,S.rounds.length)){S.extra=(S.extra||0)-1;save();renderPlay()}};
