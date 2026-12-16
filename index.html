@@ -61,6 +61,7 @@ small.m{display:block;font-size:13px;color:var(--mute);line-height:1.4}
       <use href="#card" transform="translate(100 104) rotate(33) translate(0 -46)" style="color:#f0473f"/>
     </g>
     <path id="crown" d="M3 17h18l1.5-10-5.5 4L12 4 7 11 1.5 7Z"/>
+    <path id="flame" d="M12 2c1 4-3 5.5-3 9.5a3 3 0 0 0 6 0c0-1.2-.5-2.2-1-3.2 3 1.8 4.5 4.2 4.5 6.7a6.5 6.5 0 0 1-13 0C5.5 9.5 11 7.5 12 2Z"/>
   </defs>
 </svg>
 
@@ -157,6 +158,7 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
   <p class="sec" data-i="nplayers"></p>
   <div class="cnt row"><span class="big" id="pc"></span><span class="lbl" data-i="range" style="flex:1"></span><div class="step"><button id="pm" data-a="fewer">−</button><button id="pp" data-a="more">+</button></div></div>
   <div class="info" id="sinfo"></div>
+  <button class="opt sq" id="noeven" style="margin-top:12px"><span class="bx"></span><span><b data-i="ne_t"></b><small class="m" data-i="ne_d"></small></span></button>
   <div class="names" id="names"></div>
   <button class="btn" id="start" data-i="start"></button>
 </section>
@@ -200,6 +202,27 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 .end li{display:flex;align-items:center;gap:10px;background:#ffffff12;border-radius:12px;padding:8px 12px}
 .end li b{margin-inline-start:auto;font-family:Outfit,Inter,sans-serif;font-size:18px}
 .ask2{display:grid;gap:8px;margin-top:14px}
+.fire{margin-inline-start:4px;vertical-align:middle;display:inline-flex;align-items:center;gap:2px;font:700 13px/1 Outfit,Inter,sans-serif;color:#ff7a1a;background:light-dark(#fff1e4,#3d2412);border-radius:999px;padding:4px 7px 4px 5px}
+.fire svg{width:14px;height:14px;fill:currentColor}
+.sp{position:absolute;inset:0;pointer-events:none}
+.sp svg{position:absolute;width:18px;height:18px;fill:var(--gold);opacity:0;animation:spk .9s ease-out forwards}
+.sp svg:nth-child(1){top:14px;inset-inline-end:16px}.sp svg:nth-child(2){top:44px;inset-inline-end:42px;width:12px;animation-delay:.12s}.sp svg:nth-child(3){top:30px;inset-inline-end:8px;width:10px;animation-delay:.22s}
+@keyframes spk{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(70deg)}}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:8;max-width:min(92vw,520px);padding:13px 18px;border-radius:16px;font-weight:600;text-align:center;box-shadow:0 14px 34px -12px #000a;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+#toast.show{transform:translate(-50%,0)}
+#chartw{margin-top:10px}
+#chart{display:block;width:100%;height:220px;overflow:visible}
+#chart text{font:600 11px Inter,sans-serif;fill:var(--mute)}
+#chart .gl{stroke:var(--line);stroke-width:1}
+#chart .z{stroke:var(--mute);stroke-dasharray:3 4}
+.stats{margin-top:14px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:12px}
+.sc{background:var(--soft);border-radius:16px;padding:12px 14px;border-top:4px solid var(--c)}
+.sc .h{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.sc dl{display:grid;grid-template-columns:auto auto;gap:6px 10px;margin:0;font-size:14px}
+.sc dt{color:var(--mute)}.sc dd{margin:0;text-align:end;font-weight:600}
+.sc .rate{height:6px;border-radius:6px;background:var(--line);grid-column:1/-1;overflow:hidden}
+.sc .rate i{display:block;height:100%;background:var(--c)}
 </style>
 <section id="play" hidden>
   <div class="board" id="board"></div>
@@ -236,9 +259,11 @@ tbody tr:last-child td{border-bottom:0}
   <div class="panel">
     <h2 style="font-size:24px" data-i="history"></h2>
     <p class="lbl" id="vinfo" style="margin:4px 0 0"></p>
+    <div id="chartw" hidden><p class="sec" data-i="chart_t"></p><svg id="chart" dir="ltr" role="img"></svg></div>
     <div class="scroll" style="margin-top:8px"><table id="hist"></table></div>
     <p id="empty" style="color:var(--mute);font-size:14px;margin:8px 0 0" data-i="norounds"></p>
     <div class="row" style="margin-top:14px"><span><span data-i="nrounds"></span><small class="m" data-i="nrnote"></small></span><div class="step"><button id="rm" data-a="fewerr">−</button><output id="rc"></output><button id="rpl" data-a="morer">+</button></div></div>
+    <button class="opt sq" id="noeven2" style="margin-top:14px"><span class="bx"></span><span><b data-i="ne_t"></b><small class="m" data-i="ne_d"></small></span></button>
     <div class="tools">
       <button class="ghost" id="undo" data-i="undo"></button>
       <button class="ghost" id="neu" data-i="newgame"></button>
@@ -259,6 +284,7 @@ footer p{margin:6px 0}
   <p><span data-i="f3"></span>: [Name, Anschrift und Kontakt des Betreibers ergänzen]</p>
 </footer>
 
+<div id="toast" class="stars" role="status" aria-live="polite"></div>
 <script src="i18n.js"></script>
 <script>
 {
@@ -267,7 +293,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const I=window.WS_I18N,LANGS=window.WS_LANGS;
 let LG=null;try{LG=localStorage.getItem(LK)}catch(e){}
 if(!I[LG])LG=null;
-const t=(k,v)=>{let s=(I[LG||'de']||I.de)[k];if(s==null)s=I.de[k]||k;return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m):s};
+const BASE=window.WS_BASE||{};
+const t=(k,v)=>{const L=LG||'de';let s=(I[L]||{})[k];if(s==null&&BASE[L])s=(I[BASE[L]]||{})[k];if(s==null)s=I.de[k]||k;return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m):s};
 const COLS=['#3d7bfd','#f0473f','#23b26d','#f5b72a','#9b5cf6','#ec4899','#14b8a6','#f97316','#64748b','#84cc16'];
 const col=i=>COLS[i%COLS.length];
 const ini=(s,i)=>(Array.from(String(s||'').trim())[0]||String(i+1)).toUpperCase();
@@ -300,16 +327,45 @@ const totals=()=>S.players.map((_,i)=>S.rounds.reduce((a,r)=>a+(rp(r,i)||0),0));
 const sign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const curCloud=()=>S.sp.cloud&&S.cloudOn&&S.cw>=0&&S.cd?{w:S.cw,d:S.cd}:null;
 const stiche=n=>n===1?t('t1'):t('tn',{n});
+const hit=(rd,i)=>rd.b[i]!=null&&eff(rd.b,rd.c,i)===rd.t[i];
+const streakAt=(i,upto)=>{let n=0;for(let k=upto-1;k>=0;k--){const rd=S.rounds[k];if(rd.b[i]==null||!hit(rd,i))break;n++}return n};
+const longest=i=>{let m=0,c=0;S.rounds.forEach(rd=>{if(rd.b[i]==null)return;if(hit(rd,i)){c++;m=Math.max(m,c)}else c=0});return m};
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#flame"/></svg>';
+const SPK='<span class="sp" aria-hidden="true">'+'<svg viewBox="-12 -12 24 24"><use href="#spark"/></svg>'.repeat(3)+'</span>';
+function toast(m){const el=$('toast');el.textContent=m;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3800)}
+function nice(raw){const p=10**Math.floor(Math.log10(raw||1)),f=raw/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function drawChart(){
+  const svg=$('chart'),w=$('chartw');
+  if(!S.rounds.length||$('play').hidden){w.hidden=true;return}
+  w.hidden=false;
+  const W=Math.max(260,svg.clientWidth||600),H=220,pl=38,pr=46,pt=12,pb=24,n=S.rounds.length;
+  const ser=S.players.map((_,i)=>{let s=0;const a=[0];S.rounds.forEach(rd=>{const v=rp(rd,i);if(v==null){a.push(null)}else{s+=v;a.push(s)}});return a});
+  const all=ser.flat().filter(v=>v!=null);let mn=Math.min(0,...all),mx=Math.max(20,...all);
+  const st=nice((mx-mn)/4);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;
+  const X=k=>pl+(W-pl-pr)*k/Math.max(n,1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/((mx-mn)||1));
+  let g='';
+  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line class="${v===0?'z':'gl'}" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  const xs=Math.max(1,Math.ceil(n/8));
+  for(let k=0;k<=n;k+=xs)g+=`<text x="${X(k)}" y="${H-6}" text-anchor="middle">${k}</text>`;
+  const ends=[];
+  ser.forEach((a,i)=>{let d='',last=null;a.forEach((v,k)=>{if(v==null)return;d+=(d?'L':'M')+X(k).toFixed(1)+' '+Y(v).toFixed(1);last=[k,v]});
+    const o=isOut(i);g+=`<path d="${d}" fill="none" stroke="${col(i)}" stroke-width="${o?2:3}" stroke-linejoin="round" stroke-linecap="round" opacity="${o?.45:1}"/>`;
+    if(last){g+=`<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="4.5" fill="${col(i)}" stroke="var(--card)" stroke-width="2"/>`;ends.push({i,x:X(last[0]),y:Y(last[1]),v:last[1]})}});
+  ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<13)ends[k].y=ends[k-1].y+13;
+  ends.forEach(e=>g+=`<text x="${e.x+8}" y="${e.y+4}" style="fill:${col(e.i)}">${e.v}</text>`);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',t('chart_t'));svg.innerHTML=g;
+}
+const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('chartw').parentElement);
 
 function applyLang(){
-  const L=LG||'de';document.documentElement.lang=L;document.documentElement.dir=window.WS_RTL.includes(L)?'rtl':'ltr';
+  const L=LG||'de',HL=BASE[L]||L;document.documentElement.lang=HL;document.documentElement.dir=window.WS_RTL.includes(HL)?'rtl':'ltr';
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
   $('langb').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'+esc((LANGS.find(x=>x[0]===L)||['','Deutsch'])[1]);
   $('langb').setAttribute('aria-label',t('lang'));
 }
 function showLang(first){
-  if(!LG)document.querySelector('#lang p').textContent=LANGS.map(([c])=>I[c].lang).join(' · ');
+  if(!LG)document.querySelector('#lang p').textContent=LANGS.filter(([c])=>!BASE[c]).map(([c])=>I[c].lang).join(' · ');
   $('lgrid').innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" lang="${c}" aria-pressed="${LG===c}">${n}</button>`).join('');
   $('lclose').hidden=!!first;$('lang').hidden=false;
 }
@@ -322,7 +378,7 @@ function renderSetup(){
   $('vers').innerHTML=Object.keys(VERS).map(k=>`<button class="opt" data-v="${k}" aria-pressed="${S.ver===k}"><span class="bx"></span><span><b>${esc(vt(k))}</b><small class="m">${esc(vd(k))}</small></span></button>`).join('');
   $('own').hidden=S.ver==='base';
   $('splist').innerHTML=SPC.filter(x=>VERS[S.ver].sp.includes(x.k)).map(x=>`<button class="opt sq" data-s="${x.k}" aria-pressed="${S.sel.includes(x.k)}"><span class="bx"></span><span><b>${esc(cname(x.k))}${x.pts?' · '+esc(t('counts')):''}</b><small class="m">${esc(t('d_'+x.k))}</small></span></button>`).join('');
-  $('pc').textContent=S.n;$('pm').disabled=S.n<=2;$('pp').disabled=S.n>=10;
+  $('pc').textContent=S.n;$('pm').disabled=S.n<=2;$('pp').disabled=S.n>=10;$('noeven').setAttribute('aria-pressed',!!S.noEven);
   const c=cfg(),sp=[c.sp.bomb&&t('c_bo'),c.sp.cloud&&t('c_wo')].filter(Boolean),rr=Math.floor((c.deck-c.res)/S.n),off=S.n>=3&&S.n<=6?Math.floor(60/S.n):0;
   $('sinfo').innerHTML=`${esc(c.k?t('i_cardssp',{k:c.k,d:c.deck}):t('i_cards',{d:60}))}, ${esc(t('i_players',{n:S.n}))}: <b>${esc(t('i_rounds',{r:rr}))}</b>${off&&off!==rr?`<small class="m">${esc(t('i_off',{o:off,r:rr}))}</small>`:''}${S.n<3?`<small class="m">${esc(t('i_two'))}</small>`:''}${sp.length?`<small class="m">${esc(t('i_block',{list:sp.join(t('and'))}))}</small>`:''}`;
   const keep=[...document.querySelectorAll('#names input')].map(e=>e.value);
@@ -334,6 +390,8 @@ $('vers').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ver=b.da
 $('splist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;S.sel=S.sel.includes(k)?S.sel.filter(x=>x!==k):[...S.sel,k];save();renderSetup()};
 $('sall').onclick=()=>{S.sel=VERS[S.ver].sp.slice();save();renderSetup()};
 $('snone').onclick=()=>{S.sel=[];save();renderSetup()};
+$('noeven').onclick=()=>{S.noEven=!S.noEven;save();renderSetup()};
+$('noeven2').onclick=()=>{S.noEven=!S.noEven;save();renderPlay()};
 $('pm').onclick=()=>{S.n=Math.max(2,S.n-1);renderSetup()};
 $('pp').onclick=()=>{S.n=Math.min(10,S.n+1);renderSetup()};
 $('start').onclick=()=>{
@@ -343,6 +401,16 @@ $('start').onclick=()=>{
   S.rounds=[];S.out=[];S.extra=0;S.ended=false;resetRound();S.phase='play';save();render();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 function resetRound(){S.bids=S.players.map(()=>0);S.tricks=S.players.map(()=>0);S.bomb=false;S.cloudOn=false;S.cw=-1;S.cd=0}
 
+function statsHTML(rank){
+  const cards=rank.map(x=>{const i=x.i,pl=S.rounds.map((rd,k)=>({k,v:rp(rd,i),h:hit(rd,i)})).filter(o=>o.v!=null);if(!pl.length)return '';
+    const h=pl.filter(o=>o.h).length,pc=Math.round(h/pl.length*100),b=pl.reduce((a,o)=>o.v>a.v?o:a),w=pl.reduce((a,o)=>o.v<a.v?o:a);
+    return `<div class="sc" style="--c:${col(i)}"><div class="h">${av(x.p,i)}<span>${esc(x.p)}</span></div><dl>
+      <dt>${esc(t('st_rate'))}</dt><dd>${h}/${pl.length} · ${pc}%</dd><span class="rate"><i style="width:${pc}%"></i></span>
+      <dt>${esc(t('st_best'))}</dt><dd><span class="pos" dir="ltr">${sign(b.v)}</span> · ${esc(t('rdn',{r:b.k+1}))}</dd>
+      <dt>${esc(t('st_worst'))}</dt><dd><span class="${w.v>=0?'pos':'neg'}" dir="ltr">${sign(w.v)}</span> · ${esc(t('rdn',{r:w.k+1}))}</dd>
+      <dt>${esc(t('st_streak'))}</dt><dd>${longest(i)}</dd></dl></div>`}).join('');
+  return `<div class="panel stats"><h2 style="font-size:24px">${esc(t('stats_t'))}</h2><div class="sg">${cards}</div></div>`;
+}
 function renderPlay(){
   $('setup').hidden=true;$('play').hidden=false;
   const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,tot=totals();
@@ -353,12 +421,13 @@ function renderPlay(){
   const last=S.rounds.at(-1);
   $('board').innerHTML=S.players.map((p,i)=>{const o=isOut(i),lv=last?rp(last,i):null,ld=!o&&S.rounds.length&&tot[i]===best;
     const chip=o?`<span class="dp n">${esc(t('out'))}</span>`:lv!=null?`<span class="dp ${lv>=0?'pos':'neg'}" dir="ltr">${sign(lv)}</span>`:'';
-    return `<div class="tile${o?' out':''}${ld?' lead':''}" style="--c:${col(i)};animation-delay:${i*40}ms"><div class="h">${av(p,i)}<b>${esc(p)}</b>${ld?CROWN:''}</div><span class="big${bump&&!o?' pop':''}">${tot[i]}</span>${chip}</div>`}).join('');
+    const sk=o?0:streakAt(i,S.rounds.length),fire=sk>=3?`<span class="fire" title="${esc(t('streak',{name:p,n:sk}))}">${FLAME}${sk}</span>`:'';
+    return `<div class="tile${o?' out':''}${ld?' lead':''}" style="--c:${col(i)};animation-delay:${i*40}ms">${bump&&last&&!o&&hit(last,i)?SPK:''}<div class="h">${av(p,i)}<b>${esc(p)}</b>${ld?CROWN:''}</div><span class="big${bump&&!o?' pop':''}">${tot[i]}</span>${chip}${fire?' '+fire:''}</div>`}).join('');
   bump=false;
   $('entry').hidden=done;
   if(final){
     const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t);
-    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div><div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol></div>`;
+    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div><div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol></div>`+statsHTML(rank);
   }else $('endbox').innerHTML='';
   $('decide').hidden=!(done&&!final);
   if(done&&!final){
@@ -387,19 +456,26 @@ function renderPlay(){
     $('bsum').textContent=t('of',{a:bs,b:r});$('tsum').textContent=t('of',{a:ts,b:need});
     let w=ts===need?'':ts<need?t('missing',{t:stiche(need-ts)}):t('toomany',{t:stiche(ts-need)});
     if(S.sp.cloud&&S.cloudOn&&!cc)w=(w?w+' ':'')+t('cloudpick');
+    const even=S.noEven&&bs===r;$('bsum').style.color=even?'var(--bad)':'';
+    if(even)w=(w?w+' ':'')+t('ne_w',{r,name:S.players[dl]});
     $('warn').textContent=w;$('save').disabled=!!w;
   }
+  $('noeven2').setAttribute('aria-pressed',!!S.noEven);
   $('rc').textContent=R;$('rm').disabled=R<=Math.max(1,S.rounds.length);
   const has=S.rounds.length>0;$('empty').hidden=has;$('undo').disabled=!has&&!S.out.length&&!S.ended;
   let run=S.players.map(()=>0);
   $('hist').innerHTML=has?`<thead><tr><th>${esc(t('rd'))}</th>${S.players.map((p,i)=>`<th><i style="--c:${col(i)}"></i>${esc(p)}${isOut(i)?' ✕':''}</th>`).join('')}</tr></thead><tbody>${S.rounds.map((rd,k)=>`<tr><td>${k+1}${rd.x?'<small>'+esc(t('c_bo'))+'</small>':''}${rd.c?'<small>'+esc(t('c_wo'))+'</small>':''}</td>${S.players.map((_,i)=>{const v=rp(rd,i);if(v==null)return '<td>–</td>';run[i]+=v;const ch=rd.c&&rd.c.w===i;return `<td><b>${run[i]}</b><small class="${v>=0?'pos':'neg'}" dir="ltr">${sign(v)} · ${ch?rd.b[i]+'→'+eff(rd.b,rd.c,i):rd.b[i]}/${rd.t[i]}</small></td>`}).join('')}</tr>`).join('')}</tbody>`:'';
+  drawChart();
 }
 $('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=S.rounds.length+1,k=b.dataset.k,i=+b.dataset.i;S[k][i]=Math.min(r,Math.max(0,S[k][i]+ +b.dataset.d));if(k==='bids'&&S.cw===i&&S.bids[i]<1&&S.cd===-1)S.cd=0;save();renderPlay()};
 $('bomb').onclick=()=>{S.bomb=!S.bomb;save();renderPlay()};
 $('cloud').onclick=()=>{S.cloudOn=!S.cloudOn;if(!S.cloudOn){S.cw=-1;S.cd=0}save();renderPlay()};
 $('cwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cw=+b.dataset.w;if(S.bids[S.cw]<1&&S.cd===-1)S.cd=0;save();renderPlay()};
 $('cdir').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.cd=+b.dataset.d;save();renderPlay()};
-$('save').onclick=()=>{const A=act();S.rounds.push({b:S.players.map((_,i)=>A.includes(i)?S.bids[i]:null),t:S.players.map((_,i)=>A.includes(i)?S.tricks[i]:null),x:!!(S.sp.bomb&&S.bomb),c:curCloud()});resetRound();save();bump=true;renderPlay();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
+$('save').onclick=()=>{const A=act();S.rounds.push({b:S.players.map((_,i)=>A.includes(i)?S.bids[i]:null),t:S.players.map((_,i)=>A.includes(i)?S.tricks[i]:null),x:!!(S.sp.bomb&&S.bomb),c:curCloud()});resetRound();save();bump=true;renderPlay();
+  {const rd=S.rounds.at(-1),hs=A.filter(i=>hit(rd,i)),sks=hs.map(i=>[i,streakAt(i,S.rounds.length)]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]);
+   toast(sks.length?t('streak',{name:S.players[sks[0][0]],n:sks[0][1]}):hs.length?t('hits',{names:hs.map(i=>S.players[i]).join(', ')}):t('nohit'))}
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 $('decide').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.x==='end')S.ended=true;else{S.out.push({i:+b.dataset.x,at:S.rounds.length,ex:S.extra||0});S.extra=0;resetRound()}
   save();renderPlay();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
@@ -413,7 +489,7 @@ $('undo').onclick=()=>{const o=S.out.at(-1);
 $('neu').onclick=()=>{$('ask').hidden=false};
 $('no').onclick=()=>{$('ask').hidden=true};
 $('yes').onclick=()=>{$('ask').hidden=true;S.phase='setup';S.rounds=[];S.out=[];S.ended=false;save();render()};
-function render(){S.phase==='play'&&S.players.length?renderPlay():renderSetup()}
+function render(){S.phase==='play'&&S.players.length?renderPlay():(renderSetup(),drawChart())}
 applyLang();render();
 if(!LG)showLang(true);
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}

@@ -1,10 +1,11 @@
 /* Wizard Score: Übersetzungen. {x} sind Platzhalter, die das Skript füllt. */
 window.WS_LANGS=[
  ['de','Deutsch'],['en','English'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],
- ['pl','Polski'],['lt','Lietuvių'],['ru','Русский'],['tr','Türkçe'],['ar','العربية'],['zh','中文'],['th','ไทย']];
+ ['pl','Polski'],['lt','Lietuvių'],['ru','Русский'],['tr','Türkçe'],['ar','العربية'],['zh','中文'],['th','ไทย'],['dez','Deutsch · Gen Z'],['enz','English · Gen Z']];
+window.WS_BASE={dez:'de',enz:'en'};
 window.WS_RTL=['ar'];
 window.WS_I18N={
-de:{lang:'Sprache',pick:'Sprache wählen',sub:'Richtig: 20 + 10 pro Stich · Daneben: −10 pro Stich Abweichung',
+de:{ne_t:"Ansagen dürfen nicht aufgehen",ne_d:"Die Ansagen zusammen dürfen nicht genau die Kartenzahl ergeben. Wer zuletzt ansagt, meist der Geber, muss das ausgleichen.",ne_w:"Die Ansagen ergeben genau {r}. {name} sagt zuletzt an und muss anders ansagen.",chart_t:"Punkteverlauf",hits:"{names} lagen richtig",streak:"{name} trifft {n}-mal in Folge",nohit:"Diesmal lag niemand richtig",stats_t:"Statistik",st_rate:"Trefferquote",st_best:"Beste Runde",st_worst:"Schlechteste Runde",st_streak:"Längste Serie",rdn:"Runde {r}",lang:'Sprache',pick:'Sprache wählen',sub:'Richtig: 20 + 10 pro Stich · Daneben: −10 pro Stich Abweichung',
 setup:'Spiel einrichten',newgame:'Neues Spiel',whichver:'Welche Version spielt ihr?',whichsp:'Welche Sonderkarten mischt ihr ein?',
 spnote:'Für die Punkte zählen nur Bombe und Wolke. Die Auswahl bestimmt aber die Kartenzahl und damit die Runden.',
 all:'Alle',none:'Keine',nplayers:'Anzahl Spieler',range:'2 bis 10',fewer:'Weniger Spieler',more:'Mehr Spieler',start:'Spiel starten',
@@ -31,7 +32,7 @@ fewerr:'Eine Runde weniger',morer:'Eine Runde mehr',undo:'Letzten Schritt zurüc
 f1:'Inoffizieller Punkteblock von Fans, kein Produkt von AMIGO. Wizard ist ein Kartenspiel von Ken Fisher, in Deutschland bei AMIGO erschienen.',
 f2:'Ohne Konto und ohne Tracking. Euer Spielstand bleibt nur im Browser dieses Geräts.',f3:'Impressum'},
 
-en:{lang:'Language',pick:'Choose your language',sub:'Correct: 20 + 10 per trick · Wrong: −10 per trick off',
+en:{ne_t:"Bids must not add up",ne_d:"The total of all bids must not equal the number of cards. Whoever bids last, usually the dealer, has to make it not fit.",ne_w:"The bids add up to exactly {r}. {name} bids last and has to change their bid.",chart_t:"Score history",hits:"{names} called it",streak:"{name} hit {n} in a row",nohit:"Nobody called it this time",stats_t:"Stats",st_rate:"Hit rate",st_best:"Best round",st_worst:"Worst round",st_streak:"Longest streak",rdn:"Round {r}",lang:'Language',pick:'Choose your language',sub:'Correct: 20 + 10 per trick · Wrong: −10 per trick off',
 setup:'Set up game',newgame:'New game',whichver:'Which edition are you playing?',whichsp:'Which special cards are you shuffling in?',
 spnote:'Only the Bomb and the Cloud affect the score. Your choice still sets the number of cards and therefore the rounds.',
 all:'All',none:'None',nplayers:'Players',range:'2 to 10',fewer:'Fewer players',more:'More players',start:'Start game',
@@ -58,7 +59,7 @@ fewerr:'One round fewer',morer:'One round more',undo:'Undo last step',confirm:'R
 f1:'Unofficial fan-made score sheet, not a product of AMIGO. Wizard is a card game by Ken Fisher.',
 f2:'No account and no tracking. Your scores stay in this device’s browser only.',f3:'Legal notice'},
 
-fr:{lang:'Langue',pick:'Choisissez votre langue',sub:'Juste : 20 + 10 par pli · Raté : −10 par pli d’écart',
+fr:{ne_t:"Les annonces ne doivent pas tomber juste",ne_d:"Le total des annonces ne doit pas être égal au nombre de cartes. Le dernier à annoncer, en général le donneur, doit l’éviter.",ne_w:"Les annonces font exactement {r}. {name} annonce en dernier et doit changer son annonce.",chart_t:"Évolution des points",hits:"{names} ont vu juste",streak:"{name} réussit {n} fois de suite",nohit:"Personne n’a vu juste cette fois",stats_t:"Statistiques",st_rate:"Taux de réussite",st_best:"Meilleure manche",st_worst:"Pire manche",st_streak:"Plus longue série",rdn:"Manche {r}",lang:'Langue',pick:'Choisissez votre langue',sub:'Juste : 20 + 10 par pli · Raté : −10 par pli d’écart',
 setup:'Préparer la partie',newgame:'Nouvelle partie',whichver:'Quelle édition jouez-vous ?',whichsp:'Quelles cartes spéciales ajoutez-vous ?',
 spnote:'Seules la Bombe et le Nuage comptent pour les points. Le choix fixe toutefois le nombre de cartes et donc de manches.',
 all:'Toutes',none:'Aucune',nplayers:'Joueurs',range:'2 à 10',fewer:'Moins de joueurs',more:'Plus de joueurs',start:'Commencer',
@@ -85,7 +86,7 @@ fewerr:'Une manche de moins',morer:'Une manche de plus',undo:'Annuler la derniè
 f1:'Feuille de score non officielle faite par des fans, pas un produit d’AMIGO. Wizard est un jeu de cartes de Ken Fisher.',
 f2:'Sans compte ni suivi. Vos scores restent uniquement dans le navigateur de cet appareil.',f3:'Mentions légales'},
 
-es:{lang:'Idioma',pick:'Elige tu idioma',sub:'Acierto: 20 + 10 por baza · Fallo: −10 por baza de diferencia',
+es:{ne_t:"Las apuestas no pueden cuadrar",ne_d:"La suma de las apuestas no puede ser igual al número de cartas. Quien apuesta último, normalmente quien reparte, debe evitarlo.",ne_w:"Las apuestas suman exactamente {r}. {name} apuesta último y tiene que cambiar su apuesta.",chart_t:"Evolución de puntos",hits:"{names} acertaron",streak:"{name} acierta {n} seguidas",nohit:"Esta vez nadie acertó",stats_t:"Estadísticas",st_rate:"Aciertos",st_best:"Mejor ronda",st_worst:"Peor ronda",st_streak:"Racha más larga",rdn:"Ronda {r}",lang:'Idioma',pick:'Elige tu idioma',sub:'Acierto: 20 + 10 por baza · Fallo: −10 por baza de diferencia',
 setup:'Preparar partida',newgame:'Nueva partida',whichver:'¿Qué edición jugáis?',whichsp:'¿Qué cartas especiales añadís?',
 spnote:'Solo la Bomba y la Nube cuentan para los puntos. La elección sí fija el número de cartas y, por tanto, de rondas.',
 all:'Todas',none:'Ninguna',nplayers:'Jugadores',range:'de 2 a 10',fewer:'Menos jugadores',more:'Más jugadores',start:'Empezar',
@@ -112,7 +113,7 @@ fewerr:'Una ronda menos',morer:'Una ronda más',undo:'Deshacer último paso',con
 f1:'Hoja de puntos no oficial hecha por fans, no es un producto de AMIGO. Wizard es un juego de cartas de Ken Fisher.',
 f2:'Sin cuenta y sin seguimiento. Vuestra partida solo se guarda en el navegador de este dispositivo.',f3:'Aviso legal'},
 
-it:{lang:'Lingua',pick:'Scegli la lingua',sub:'Giusto: 20 + 10 per presa · Sbagliato: −10 per presa di scarto',
+it:{ne_t:"Le previsioni non devono tornare",ne_d:"La somma delle previsioni non può essere uguale al numero di carte. Chi prevede per ultimo, di solito il mazziere, deve evitarlo.",ne_w:"Le previsioni fanno esattamente {r}. {name} prevede per ultimo e deve cambiare la previsione.",chart_t:"Andamento dei punti",hits:"{names} hanno indovinato",streak:"{name} indovina {n} di fila",nohit:"Stavolta nessuno ha indovinato",stats_t:"Statistiche",st_rate:"Percentuale di successo",st_best:"Round migliore",st_worst:"Round peggiore",st_streak:"Serie più lunga",rdn:"Round {r}",lang:'Lingua',pick:'Scegli la lingua',sub:'Giusto: 20 + 10 per presa · Sbagliato: −10 per presa di scarto',
 setup:'Prepara la partita',newgame:'Nuova partita',whichver:'Quale edizione giocate?',whichsp:'Quali carte speciali aggiungete?',
 spnote:'Per i punti contano solo la Bomba e la Nuvola. La scelta però decide il numero di carte e quindi dei round.',
 all:'Tutte',none:'Nessuna',nplayers:'Giocatori',range:'da 2 a 10',fewer:'Meno giocatori',more:'Più giocatori',start:'Inizia',
@@ -139,7 +140,7 @@ fewerr:'Un round in meno',morer:'Un round in più',undo:'Annulla ultimo passo',c
 f1:'Blocchetto segnapunti non ufficiale fatto da fan, non è un prodotto di AMIGO. Wizard è un gioco di carte di Ken Fisher.',
 f2:'Senza account e senza tracciamento. La partita resta solo nel browser di questo dispositivo.',f3:'Note legali'},
 
-pl:{lang:'Język',pick:'Wybierz język',sub:'Trafione: 20 + 10 za lewę · Nietrafione: −10 za każdą lewę różnicy',
+pl:{ne_t:"Deklaracje nie mogą się zgadzać",ne_d:"Suma deklaracji nie może równać się liczbie kart. Kto deklaruje ostatni, zwykle rozdający, musi to zmienić.",ne_w:"Deklaracje dają dokładnie {r}. {name} deklaruje ostatni i musi zmienić deklarację.",chart_t:"Przebieg punktów",hits:"Trafili: {names}",streak:"{name} trafia {n} razy z rzędu",nohit:"Tym razem nikt nie trafił",stats_t:"Statystyki",st_rate:"Skuteczność",st_best:"Najlepsza runda",st_worst:"Najgorsza runda",st_streak:"Najdłuższa seria",rdn:"Runda {r}",lang:'Język',pick:'Wybierz język',sub:'Trafione: 20 + 10 za lewę · Nietrafione: −10 za każdą lewę różnicy',
 setup:'Przygotuj grę',newgame:'Nowa gra',whichver:'W którą edycję gracie?',whichsp:'Które karty specjalne dodajecie?',
 spnote:'Na punkty wpływają tylko Bomba i Chmura. Wybór ustala jednak liczbę kart, a więc i rund.',
 all:'Wszystkie',none:'Żadne',nplayers:'Liczba graczy',range:'od 2 do 10',fewer:'Mniej graczy',more:'Więcej graczy',start:'Rozpocznij',
@@ -166,7 +167,7 @@ fewerr:'O rundę mniej',morer:'O rundę więcej',undo:'Cofnij ostatni krok',conf
 f1:'Nieoficjalny bloczek punktów stworzony przez fanów, nie jest produktem AMIGO. Wizard to gra karciana Kena Fishera.',
 f2:'Bez konta i bez śledzenia. Wynik zostaje tylko w przeglądarce tego urządzenia.',f3:'Nota prawna'},
 
-lt:{lang:'Kalba',pick:'Pasirinkite kalbą',sub:'Atspėta: 20 + 10 už kirtį · Neatspėta: −10 už kiekvieną kirtį skirtumo',
+lt:{ne_t:"Spėjimai negali sutapti",ne_d:"Visų spėjimų suma negali būti lygi kortų skaičiui. Kas spėja paskutinis, dažniausiai dalintojas, turi to išvengti.",ne_w:"Spėjimų suma lygiai {r}. {name} spėja paskutinis ir turi pakeisti spėjimą.",chart_t:"Taškų eiga",hits:"Atspėjo: {names}",streak:"{name} atspėja {n} kartus iš eilės",nohit:"Šįkart niekas neatspėjo",stats_t:"Statistika",st_rate:"Pataikymų dalis",st_best:"Geriausias raundas",st_worst:"Blogiausias raundas",st_streak:"Ilgiausia serija",rdn:"{r} raundas",lang:'Kalba',pick:'Pasirinkite kalbą',sub:'Atspėta: 20 + 10 už kirtį · Neatspėta: −10 už kiekvieną kirtį skirtumo',
 setup:'Paruošti žaidimą',newgame:'Naujas žaidimas',whichver:'Kokį leidimą žaidžiate?',whichsp:'Kokias specialiąsias kortas įmaišote?',
 spnote:'Taškams įtakos turi tik Bomba ir Debesis. Tačiau pasirinkimas nustato kortų, taigi ir raundų skaičių.',
 all:'Visos',none:'Jokių',nplayers:'Žaidėjų skaičius',range:'nuo 2 iki 10',fewer:'Mažiau žaidėjų',more:'Daugiau žaidėjų',start:'Pradėti',
@@ -193,7 +194,7 @@ fewerr:'Vienu raundu mažiau',morer:'Vienu raundu daugiau',undo:'Atšaukti pasku
 f1:'Neoficialus gerbėjų sukurtas taškų lapas, ne AMIGO produktas. Wizard – Keno Fisherio kortų žaidimas.',
 f2:'Be paskyros ir be sekimo. Rezultatai lieka tik šio įrenginio naršyklėje.',f3:'Teisinė informacija'},
 
-tr:{lang:'Dil',pick:'Dilini seç',sub:'Doğru: 20 + el başına 10 · Yanlış: her el farkı için −10',
+tr:{ne_t:"Tahminler tutmamalı",ne_d:"Tahminlerin toplamı kart sayısına eşit olamaz. Son tahmin eden, genelde dağıtan, bunu bozmak zorunda.",ne_w:"Tahminlerin toplamı tam {r}. {name} son tahmin ediyor ve tahminini değiştirmeli.",chart_t:"Puan gidişatı",hits:"Doğru bilenler: {names}",streak:"{name} üst üste {n} kez bildi",nohit:"Bu sefer kimse bilemedi",stats_t:"İstatistikler",st_rate:"İsabet oranı",st_best:"En iyi tur",st_worst:"En kötü tur",st_streak:"En uzun seri",rdn:"Tur {r}",lang:'Dil',pick:'Dilini seç',sub:'Doğru: 20 + el başına 10 · Yanlış: her el farkı için −10',
 setup:'Oyunu hazırla',newgame:'Yeni oyun',whichver:'Hangi sürümü oynuyorsunuz?',whichsp:'Hangi özel kartları karıştırıyorsunuz?',
 spnote:'Puanı yalnızca Bomba ve Bulut etkiler. Seçim yine de kart sayısını, dolayısıyla tur sayısını belirler.',
 all:'Hepsi',none:'Hiçbiri',nplayers:'Oyuncu sayısı',range:'2 ile 10 arası',fewer:'Daha az oyuncu',more:'Daha çok oyuncu',start:'Oyunu başlat',
@@ -220,7 +221,7 @@ fewerr:'Bir tur az',morer:'Bir tur fazla',undo:'Son adımı geri al',confirm:'Oy
 f1:'Hayranların yaptığı resmî olmayan puan tablosu, AMIGO ürünü değildir. Wizard, Ken Fisher’ın bir kart oyunudur.',
 f2:'Hesap yok, takip yok. Skorlar yalnızca bu cihazın tarayıcısında kalır.',f3:'Yasal bilgiler'},
 
-ar:{lang:'اللغة',pick:'اختر لغتك',sub:'توقّع صحيح: 20 + 10 لكل أكلة · توقّع خاطئ: −10 لكل أكلة فرق',
+ar:{ne_t:"يجب ألا يتساوى مجموع التوقعات",ne_d:"لا يجوز أن يساوي مجموع التوقعات عدد البطاقات. على آخر من يتوقع، وهو غالبًا الموزّع، أن يغيّر ذلك.",ne_w:"مجموع التوقعات {r} بالضبط. {name} يتوقع أخيرًا وعليه تغيير توقعه.",chart_t:"تطور النقاط",hits:"توقّع صحيح: {names}",streak:"{name} أصاب {n} مرات متتالية",nohit:"لم يصب أحد هذه المرة",stats_t:"إحصائيات",st_rate:"نسبة الإصابة",st_best:"أفضل جولة",st_worst:"أسوأ جولة",st_streak:"أطول سلسلة",rdn:"الجولة {r}",lang:'اللغة',pick:'اختر لغتك',sub:'توقّع صحيح: 20 + 10 لكل أكلة · توقّع خاطئ: −10 لكل أكلة فرق',
 setup:'تجهيز اللعبة',newgame:'لعبة جديدة',whichver:'أي إصدار تلعبون؟',whichsp:'أي بطاقات خاصة تضيفون؟',
 spnote:'القنبلة والسحابة فقط تؤثران في النقاط. لكن اختياركم يحدد عدد البطاقات وبالتالي عدد الجولات.',
 all:'الكل',none:'لا شيء',nplayers:'عدد اللاعبين',range:'من 2 إلى 10',fewer:'لاعبون أقل',more:'لاعبون أكثر',start:'ابدأ اللعبة',
@@ -247,7 +248,7 @@ fewerr:'جولة أقل',morer:'جولة أكثر',undo:'تراجع عن الخ�
 f1:'ورقة نقاط غير رسمية من صنع المعجبين، وليست من منتجات AMIGO. Wizard لعبة ورق من تصميم Ken Fisher.',
 f2:'بدون حساب وبدون تتبّع. تبقى نتائجكم فقط في متصفح هذا الجهاز.',f3:'معلومات قانونية'},
 
-pt:{lang:'Idioma',pick:'Escolha o idioma',sub:'Acertou: 20 + 10 por vaza · Errou: −10 por vaza de diferença',
+pt:{ne_t:"As previsões não podem fechar",ne_d:"A soma das previsões não pode ser igual ao número de cartas. Quem prevê por último, normalmente quem dá as cartas, tem de evitar isso.",ne_w:"As previsões somam exatamente {r}. {name} prevê por último e tem de mudar a previsão.",chart_t:"Evolução dos pontos",hits:"{names} acertaram",streak:"{name} acerta {n} seguidas",nohit:"Desta vez ninguém acertou",stats_t:"Estatísticas",st_rate:"Taxa de acerto",st_best:"Melhor rodada",st_worst:"Pior rodada",st_streak:"Maior sequência",rdn:"Rodada {r}",lang:'Idioma',pick:'Escolha o idioma',sub:'Acertou: 20 + 10 por vaza · Errou: −10 por vaza de diferença',
 setup:'Preparar jogo',newgame:'Novo jogo',whichver:'Que edição vão jogar?',whichsp:'Que cartas especiais vão misturar?',
 spnote:'Só a Bomba e a Nuvem contam para os pontos. Mas a escolha define o número de cartas e, portanto, de rodadas.',
 all:'Todas',none:'Nenhuma',nplayers:'Jogadores',range:'de 2 a 10',fewer:'Menos jogadores',more:'Mais jogadores',start:'Começar',
@@ -274,7 +275,7 @@ fewerr:'Uma rodada a menos',morer:'Uma rodada a mais',undo:'Desfazer último pas
 f1:'Folha de pontos não oficial feita por fãs, não é um produto da AMIGO. Wizard é um jogo de cartas de Ken Fisher.',
 f2:'Sem conta e sem rastreamento. Os pontos ficam apenas no navegador deste aparelho.',f3:'Aviso legal'},
 
-nl:{lang:'Taal',pick:'Kies je taal',sub:'Goed: 20 + 10 per slag · Fout: −10 per slag verschil',
+nl:{ne_t:"Voorspellingen mogen niet uitkomen",ne_d:"Het totaal van de voorspellingen mag niet gelijk zijn aan het aantal kaarten. Wie als laatste voorspelt, meestal de deler, moet dat voorkomen.",ne_w:"De voorspellingen komen precies op {r}. {name} voorspelt als laatste en moet de voorspelling aanpassen.",chart_t:"Puntenverloop",hits:"{names} zaten goed",streak:"{name} zit {n} keer op rij goed",nohit:"Niemand zat deze keer goed",stats_t:"Statistieken",st_rate:"Trefkans",st_best:"Beste ronde",st_worst:"Slechtste ronde",st_streak:"Langste reeks",rdn:"Ronde {r}",lang:'Taal',pick:'Kies je taal',sub:'Goed: 20 + 10 per slag · Fout: −10 per slag verschil',
 setup:'Spel instellen',newgame:'Nieuw spel',whichver:'Welke editie spelen jullie?',whichsp:'Welke speciale kaarten schudden jullie erbij?',
 spnote:'Alleen de Bom en de Wolk tellen mee voor de punten. De keuze bepaalt wel het aantal kaarten en dus de rondes.',
 all:'Alle',none:'Geen',nplayers:'Aantal spelers',range:'2 tot 10',fewer:'Minder spelers',more:'Meer spelers',start:'Spel starten',
@@ -301,7 +302,7 @@ fewerr:'Eén ronde minder',morer:'Eén ronde meer',undo:'Laatste stap ongedaan m
 f1:'Onofficieel scoreblok gemaakt door fans, geen product van AMIGO. Wizard is een kaartspel van Ken Fisher.',
 f2:'Geen account en geen tracking. Jullie stand blijft alleen in de browser van dit apparaat.',f3:'Colofon'},
 
-ru:{lang:'Язык',pick:'Выберите язык',sub:'Угадал: 20 + 10 за взятку · Не угадал: −10 за каждую взятку разницы',
+ru:{ne_t:"Прогнозы не должны сходиться",ne_d:"Сумма прогнозов не может равняться числу карт. Кто называет последним, обычно сдающий, должен это изменить.",ne_w:"Сумма прогнозов ровно {r}. {name} называет последним и должен изменить прогноз.",chart_t:"Ход игры",hits:"Угадали: {names}",streak:"{name} угадывает {n} раз подряд",nohit:"На этот раз никто не угадал",stats_t:"Статистика",st_rate:"Точность",st_best:"Лучший раунд",st_worst:"Худший раунд",st_streak:"Самая длинная серия",rdn:"Раунд {r}",lang:'Язык',pick:'Выберите язык',sub:'Угадал: 20 + 10 за взятку · Не угадал: −10 за каждую взятку разницы',
 setup:'Настройка игры',newgame:'Новая игра',whichver:'В какое издание играете?',whichsp:'Какие особые карты добавляете?',
 spnote:'На очки влияют только Бомба и Облако. Но выбор задаёт число карт, а значит, и раундов.',
 all:'Все',none:'Никаких',nplayers:'Игроков',range:'от 2 до 10',fewer:'Меньше игроков',more:'Больше игроков',start:'Начать игру',
@@ -328,7 +329,7 @@ fewerr:'На раунд меньше',morer:'На раунд больше',undo:
 f1:'Неофициальный блокнот для очков от фанатов, не продукт AMIGO. Wizard — карточная игра Кена Фишера.',
 f2:'Без аккаунта и без отслеживания. Счёт хранится только в браузере этого устройства.',f3:'Правовая информация'},
 
-zh:{lang:'语言',pick:'选择语言',sub:'猜对：20 + 每墩 10 · 猜错：每差一墩 −10',
+zh:{ne_t:"预测总数不能凑整",ne_d:"所有预测之和不能等于本局牌数。最后一个预测的人（通常是发牌者）必须避开这个数。",ne_w:"预测总和正好是 {r}。{name} 最后预测，必须改一下。",chart_t:"得分走势",hits:"猜对的人：{names}",streak:"{name} 连续猜对 {n} 次",nohit:"这一局没人猜对",stats_t:"统计",st_rate:"命中率",st_best:"最佳一局",st_worst:"最差一局",st_streak:"最长连胜",rdn:"第 {r} 局",lang:'语言',pick:'选择语言',sub:'猜对：20 + 每墩 10 · 猜错：每差一墩 −10',
 setup:'设置游戏',newgame:'新游戏',whichver:'你们玩哪个版本？',whichsp:'你们加入哪些特殊牌？',
 spnote:'只有炸弹和云会影响计分。但你们的选择决定牌的数量，也就决定局数。',
 all:'全部',none:'不选',nplayers:'玩家人数',range:'2 至 10',fewer:'减少玩家',more:'增加玩家',start:'开始游戏',
@@ -355,7 +356,7 @@ fewerr:'减少一局',morer:'增加一局',undo:'撤销上一步',confirm:'确�
 f1:'玩家自制的非官方计分表，不是 AMIGO 的产品。Wizard 是 Ken Fisher 设计的纸牌游戏。',
 f2:'无需账号，没有跟踪。分数只保存在这台设备的浏览器里。',f3:'法律信息'},
 
-th:{lang:'ภาษา',pick:'เลือกภาษา',sub:'ทายถูก: 20 + 10 ต่อกอง · ทายผิด: −10 ต่อกองที่คลาด',
+th:{ne_t:"ห้ามคำทายรวมพอดี",ne_d:"ผลรวมคำทายห้ามเท่ากับจำนวนการ์ดในรอบ คนที่ทายคนสุดท้าย ซึ่งมักเป็นคนแจก ต้องทายให้ไม่พอดี",ne_w:"คำทายรวมเท่ากับ {r} พอดี {name} ทายคนสุดท้ายและต้องเปลี่ยนคำทาย",chart_t:"กราฟคะแนน",hits:"ทายถูก: {names}",streak:"{name} ทายถูก {n} ครั้งติด",nohit:"รอบนี้ไม่มีใครทายถูก",stats_t:"สถิติ",st_rate:"อัตราทายถูก",st_best:"รอบที่ดีที่สุด",st_worst:"รอบที่แย่ที่สุด",st_streak:"ทายถูกติดกันนานสุด",rdn:"รอบ {r}",lang:'ภาษา',pick:'เลือกภาษา',sub:'ทายถูก: 20 + 10 ต่อกอง · ทายผิด: −10 ต่อกองที่คลาด',
 setup:'ตั้งค่าเกม',newgame:'เกมใหม่',whichver:'เล่นรุ่นไหน',whichsp:'ใส่การ์ดพิเศษใบไหนบ้าง',
 spnote:'มีแค่ระเบิดกับเมฆที่มีผลต่อคะแนน แต่ตัวเลือกนี้กำหนดจำนวนการ์ดและจำนวนรอบ',
 all:'ทั้งหมด',none:'ไม่ใส่',nplayers:'จำนวนผู้เล่น',range:'2 ถึง 10',fewer:'ลดผู้เล่น',more:'เพิ่มผู้เล่น',start:'เริ่มเกม',
@@ -381,4 +382,7 @@ saveround:'บันทึกรอบ',history:'ประวัติ',rd:'ร�
 fewerr:'ลดหนึ่งรอบ',morer:'เพิ่มหนึ่งรอบ',undo:'ย้อนขั้นตอนล่าสุด',confirm:'จบเกมและลบทุกอย่างจริงไหม',yesnew:'ใช่ เริ่มเกมใหม่',cancel:'ยกเลิก',close:'ปิด',
 f1:'ใบจดคะแนนที่แฟนเกมทำเอง ไม่เป็นทางการ และไม่ใช่สินค้าของ AMIGO Wizard เป็นเกมไพ่ของ Ken Fisher',
 f2:'ไม่ต้องมีบัญชี ไม่มีการติดตาม คะแนนเก็บไว้เฉพาะในเบราว์เซอร์ของเครื่องนี้',f3:'ข้อมูลทางกฎหมาย'}
+,
+dez:{ne_w:"Die Ansagen gehen genau auf ({r}). {name} sagt zuletzt an und muss das fixen, sorry not sorry.",lang:"Sprache",pick:"Sprache wählen, Digga",sub:"Ansage getroffen: 20 + 10 pro Stich, no cap · Daneben: −10 pro Stich, L",setup:"Lobby bauen",newgame:"Neues Game",whichver:"Welche Edition zockt ihr?",whichsp:"Welche Spezialkarten kommen rein?",spnote:"Nur Bombe und Wolke machen was mit den Punkten. Der Rest ändert, wie viele Karten und Runden ihr habt, lowkey wichtig.",all:"Alle rein",none:"Keine",nplayers:"Wie viele zocken mit?",start:"Let's go",counts:"zählt für die Punkte, fr",player:"Player {n}",over:"GG, Game vorbei",cardsout:"Karten sind alle, sheesh",out:"raus, L",wins:"{names} ist der GOAT",winsw:"{p} Punkte nach {r} Runden, absolute Aura",dec_q:"Fliegt der Letzte raus oder war’s das?",dec_o:"{name} fliegt raus ({p} Punkte), bye",endgame:"GG, beenden",tie:"Gleichstand ganz unten, ihr entscheidet, wer geht.",et1:"Runde 1: jeder 1 Karte",etn:"Runde {r}: jeder {r} Karten",bomb_t:"Bombe gedroppt",cloud_t:"Wolke gespielt",missing:"Da fehlen noch {t}, Digga.",toomany:"{t} zu viel, wer hat da geschummelt?",cloudpick:"Wolke: noch Player und Richtung wählen.",saveround:"Runde locken",norounds:"Noch nix gespielt.",undo:"Ups, zurück",confirm:"Echt alles löschen? Kein Zurück.",yesnew:"Ja, neu starten",cancel:"Doch nicht",chart_t:"Punkte-Chart",hits:"{names} lagen richtig, W",streak:"{name} ist on fire: {n} Treffer in Folge",nohit:"Keiner lag richtig, kollektives L",stats_t:"Stats",st_worst:"Schwächste Runde",st_best:"Größtes W",f2:"Kein Account, kein Tracking. Euer Spielstand bleibt auf diesem Handy, safe."},
+enz:{ne_w:"Bids add up to exactly {r}. {name} bids last and has to fix it, sorry not sorry.",lang:"Language",pick:"Pick your language, bestie",sub:"Called it: 20 + 10 per trick, no cap · Missed: −10 per trick, L",setup:"Lobby setup",newgame:"New game, who dis",whichver:"Which edition are we playing?",whichsp:"Which special cards are in?",all:"All in",none:"None",nplayers:"How many players?",start:"Let's gooo",counts:"counts for points, fr",player:"Player {n}",over:"GG, game over",cardsout:"Out of cards, sheesh",out:"out, L",wins:"{names} is the GOAT",winsw:"{p} points after {r} rounds, main character energy",dec_q:"Does last place get yeeted, or are we done?",dec_o:"Yeet {name} ({p} points)",endgame:"GG, end it",bomb_t:"Bomb dropped",missing:"{t} still missing, fr",toomany:"{t} too many, someone’s capping",saveround:"Lock it in",norounds:"Nothing played yet.",undo:"Oops, undo",confirm:"Delete everything? No take-backs.",yesnew:"Yes, run it back",cancel:"Nah",chart_t:"Score chart",hits:"{names} called it, W",streak:"{name} is on fire: {n} in a row",nohit:"Nobody called it, collective L",stats_t:"Stats",st_worst:"Weakest round",st_best:"Biggest W",f2:"No account, no tracking. Your scores stay on this device, it’s giving privacy."}
 };
