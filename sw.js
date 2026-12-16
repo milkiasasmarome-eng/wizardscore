@@ -2,12 +2,14 @@
    Einträge liegen nicht hier, sondern im Browser-Speicher der Seite.
    Bei jeder neuen Version VERSION erhöhen, dann räumt der Browser den alten Speicher auf. */
 'use strict';
-const VERSION = 'v24';
+const VERSION = 'v25';
 const CACHE = 'wizardscore-' + VERSION;
 const DATEIEN = [
   './',
   './index.html',
   './i18n.js',
+  './impressum.html',
+  './datenschutz.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -48,13 +50,12 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const treffer = (await cache.match(req, { ignoreSearch: true })) ||
-      (req.mode === 'navigate' ? await cache.match('./index.html') : undefined);
+    const treffer = await cache.match(req, { ignoreSearch: true });
     const netz = fetch(req)
       .then((res) => { if (res && res.ok && res.type === 'basic') cache.put(req, res.clone()); return res; })
       .catch(() => null);
     if (treffer) { e.waitUntil(netz); return treffer; }
-    const res = await netz;
+    const res = (await netz) || (req.mode === 'navigate' ? await cache.match('./index.html') : null);
     return res || new Response('Offline und noch nicht gespeichert.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   })());
 });

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b0f2e">
+<title>Datenschutz · Wizard Score</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f4eff9,#120a1c);--card:light-dark(#fff,#1e1430);--ink:light-dark(#1d1426,#f4eefa);--mute:light-dark(#6d6078,#b3a6c2);--line:light-dark(#e6ddee,#372a4b);--acc:#ff5a4e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:24px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+h1{font:700 30px/1.15 Outfit,Inter,sans-serif;margin:0 0 6px}
+h2{font:700 19px/1.3 Outfit,Inter,sans-serif;margin:26px 0 6px}
+p,ul{margin:8px 0}ul{padding-inline-start:20px}li{margin:4px 0}
+a{color:var(--acc)}
+.m{color:var(--mute);font-size:14px}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;font-weight:600;text-decoration:none}
+.miss{background:light-dark(#fff1e4,#3d2412);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Zurück zum Punkteblock</a>
+<div class="card">
+<h1>Datenschutzerklärung</h1>
+<p class="m">Stand: Dezember 2026</p>
+
+<h2>Kurz gesagt</h2>
+<p>Wizard Score braucht kein Konto, setzt keine Cookies, nutzt kein Tracking und keine Werbung und lädt nichts von fremden Servern. Auch die Schriften liegen auf dem eigenen Server dieser Seite. Eure Spielstände bleiben auf dem Gerät, auf dem ihr spielt. Ich bekomme sie nie zu sehen.</p>
+
+<h2>Verantwortlich</h2>
+<p>Milkias Abraham Asmarome, 64546 Mörfelden-Walldorf. Kontaktdaten stehen im <a href="impressum.html">Impressum</a>.</p>
+
+<h2>Hosting und Server-Protokolle</h2>
+<p>Die Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Wenn ihr die Seite aufruft, verarbeitet GitHub technisch notwendige Verbindungsdaten. Dazu gehören eure IP-Adresse, der Zeitpunkt des Abrufs und die abgerufene Datei. GitHub speichert die IP-Adresse nach eigenen Angaben aus Sicherheitsgründen. Ohne diese Verarbeitung kann die Seite nicht ausgeliefert werden.</p>
+<p>Rechtsgrundlage ist mein berechtigtes Interesse, die Seite sicher und zuverlässig bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. Ich selbst habe keinen Zugriff auf diese Protokolle. Mehr dazu steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+
+<h2>Speicher auf eurem Gerät</h2>
+<p>Damit der Punkteblock funktioniert, speichert die Seite im lokalen Speicher eures Browsers (localStorage):</p>
+<ul>
+<li>den laufenden Spielstand mit Spielernamen, Ansagen, Stichen und Einstellungen,</li>
+<li>die gewählte Sprache,</li>
+<li>die Hall of Fame bzw. ewige Tabelle mit den Ergebnissen beendeter Spiele.</li>
+</ul>
+<p>Außerdem legt der Browser die Dateien der Seite in seinem Zwischenspeicher ab, damit sie auch ohne Internet läuft (Service Worker).</p>
+<p>Diese Daten verlassen euer Gerät nicht und werden nicht an mich oder Dritte übertragen. Der Zugriff darauf ist für den Punkteblock unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Ihr könnt sie jederzeit löschen: in der App über „Neues Spiel“ und „Hall of Fame löschen“ oder vollständig, indem ihr die Websitedaten von wizardscore.de im Browser löscht.</p>
+
+<h2>Siegerbild und Bildschirm</h2>
+<p>Das Siegerbild wird auf eurem Gerät erzeugt. Wenn ihr es teilt, entscheidet ihr über das Teilen-Menü eures Geräts selbst, an wen es geht. Ich erhalte davon nichts. Damit der Bildschirm während des Spiels nicht ausgeht, fragt die Seite beim Browser eine Wachhalte-Sperre an (Wake Lock). Dabei werden keine Daten übertragen.</p>
+
+<h2>Eure Rechte</h2>
+<p>Ihr habt das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, das Recht auf Datenübertragbarkeit und das Recht, der Verarbeitung zu widersprechen (Art. 15 bis 21 DSGVO). Außerdem könnt ihr euch bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Behörde eures Bundeslandes. Da ich selbst keine Daten über euch speichere, kann ich euch in der Regel auch nicht zuordnen.</p>
+
+<p class="m" style="margin-top:26px"><a href="impressum.html">Impressum</a></p>
+</div>
+</main>
+</body>
+</html>
