@@ -212,6 +212,7 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 .end .cr{width:58px;height:58px;fill:var(--gold);filter:drop-shadow(0 4px 12px #ffc23d88)}
 .end .big{font-size:34px;margin-top:6px}
 .end .sub{color:#d8cbe8;margin-top:6px}
+.end .wchat{color:var(--gold);font:700 20px/1.2 Outfit,Inter,sans-serif;margin-top:4px;animation:pop .6s ease-out .3s both}
 .end ol{list-style:none;margin:16px auto 0;padding:0;max-width:340px;display:grid;gap:6px;text-align:start}
 .end li{display:flex;align-items:center;gap:10px;background:#ffffff12;border-radius:12px;padding:8px 12px}
 .end li b{margin-inline-start:auto;font-family:Outfit,Inter,sans-serif;font-size:18px}
@@ -576,7 +577,7 @@ function renderPlay(){
   $('entry').hidden=done;
   if(final){
     const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t);
-    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div><div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol><button class="btn" id="shareb" style="margin-top:18px;max-width:340px">${esc(t('share'))}</button></div>`+statsHTML(rank);
+    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div>${hasK('wchat')?`<div class="wchat">${esc(t('wchat'))}</div>`:''}<div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol><button class="btn" id="shareb" style="margin-top:18px;max-width:340px">${esc(t('share'))}</button></div>`+statsHTML(rank);
   }else $('endbox').innerHTML='';
   renderDecide();
   if(!done){
