@@ -2,7 +2,7 @@
    Einträge liegen nicht hier, sondern im Browser-Speicher der Seite.
    Bei jeder neuen Version VERSION erhöhen, dann räumt der Browser den alten Speicher auf. */
 'use strict';
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'wizardscore-' + VERSION;
 const DATEIEN = [
   './',
@@ -19,7 +19,9 @@ const DATEIEN = [
   './fonts/outfit-latin-ext-500-normal.woff2',
   './fonts/outfit-latin-ext-700-normal.woff2',
   './fonts/inter-latin-ext-400-normal.woff2',
-  './fonts/inter-latin-ext-600-normal.woff2'
+  './fonts/inter-latin-ext-600-normal.woff2',
+  './fonts/inter-cyrillic-400-normal.woff2',
+  './fonts/inter-cyrillic-600-normal.woff2'
 ];
 
 self.addEventListener('install', (e) => {
