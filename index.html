@@ -239,9 +239,9 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 @keyframes tumble{0%{transform:rotate(0) scale(.4);opacity:0}70%{transform:rotate(700deg) scale(1.12);opacity:1}100%{transform:rotate(720deg) scale(1)}}
 .fire{margin-inline-start:4px;vertical-align:middle;display:inline-flex;align-items:center;gap:2px;font:700 13px/1 Outfit,Inter,sans-serif;color:#ff7a1a;background:light-dark(#fff1e4,#3d2412);border-radius:999px;padding:4px 7px 4px 5px}
 .fire svg{width:14px;height:14px;fill:currentColor}
-.sp{position:absolute;inset:0;pointer-events:none}
-.sp svg{position:absolute;width:18px;height:18px;fill:var(--gold);opacity:0;animation:spk .9s ease-out forwards}
-.sp svg:nth-child(1){top:14px;inset-inline-end:16px}.sp svg:nth-child(2){top:44px;inset-inline-end:42px;width:12px;animation-delay:.12s}.sp svg:nth-child(3){top:30px;inset-inline-end:8px;width:10px;animation-delay:.22s}
+.sparks{position:absolute;inset:0;pointer-events:none}
+.sparks svg{position:absolute;width:18px;height:18px;fill:var(--gold);opacity:0;animation:spk .9s ease-out forwards}
+.sparks svg:nth-child(1){top:14px;inset-inline-end:16px}.sparks svg:nth-child(2){top:44px;inset-inline-end:42px;width:12px;animation-delay:.12s}.sparks svg:nth-child(3){top:30px;inset-inline-end:8px;width:10px;animation-delay:.22s}
 @keyframes spk{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(70deg)}}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:8;max-width:min(92vw,520px);padding:13px 18px;border-radius:16px;font-weight:600;text-align:center;box-shadow:0 14px 34px -12px #000a;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
 #toast.show{transform:translate(-50%,0)}
@@ -368,7 +368,7 @@ const hit=(rd,i)=>rd.b[i]!=null&&eff(rd.b,rd.c,i)===rd.t[i];
 const streakAt=(i,upto)=>{let n=0;for(let k=upto-1;k>=0;k--){const rd=S.rounds[k];if(rd.b[i]==null||!hit(rd,i))break;n++}return n};
 const longest=i=>{let m=0,c=0;S.rounds.forEach(rd=>{if(rd.b[i]==null)return;if(hit(rd,i)){c++;m=Math.max(m,c)}else c=0});return m};
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#flame"/></svg>';
-const SPK='<span class="sp" aria-hidden="true">'+'<svg viewBox="-12 -12 24 24"><use href="#spark"/></svg>'.repeat(3)+'</span>';
+const SPK='<span class="sparks" aria-hidden="true">'+'<svg viewBox="-12 -12 24 24"><use href="#spark"/></svg>'.repeat(3)+'</span>';
 function toast(m){const el=$('toast');el.textContent=m;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3800)}
 function nice(raw){const p=10**Math.floor(Math.log10(raw||1)),f=raw/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
 function drawChart(){
