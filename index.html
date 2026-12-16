@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wizard Score</title>
-<meta name="description" content="Digitaler Punkteblock für das Stichspiel Wizard: Ansagen und Stiche eintragen, Punkte rechnen lassen. Mit Sonderkarten der Jubiläumseditionen. Ohne Konto, die Daten bleiben auf dem Gerät.">
+<meta name="description" content="Wizard Score: digitaler Punkteblock für das Kartenspiel Wizard in 11 Sprachen. Score sheet for the card game Wizard in 11 languages. Ohne Konto, die Daten bleiben auf dem Gerät.">
 <meta name="theme-color" content="#2a1736">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,10 +16,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--bg:light-dark(#f5f2f8,#160d1e);--card:light-dark(#fff,#241830);--ink:light-dark(#1d1426,#f3ecf8);--mute:light-dark(#6b5f75,#b3a6bf);--line:light-dark(#e4dcea,#3a2c48);--plum:#2a1736;--acc:#e8433a;--ok:light-dark(#1a7f4b,#4fd08b);--bad:light-dark(#c2372e,#ff7b72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -45,8 +49,20 @@ header div{max-width:720px;margin:0 auto;display:flex;justify-content:space-betw
 header h1{font-size:34px}
 header p{margin:4px 0 0;color:#d9c9e6;font-size:14px}
 #rnd{font-family:Outfit,sans-serif;font-size:15px;background:#ffffff1f;border-radius:999px;padding:6px 14px}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#langb{background:#ffffff1f;color:#fff;border-radius:999px;padding:0 14px;font-size:15px;min-height:36px}
+#lang{position:fixed;inset:0;z-index:9;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));overflow:auto}
+#lang[hidden]{display:none}
+#lang .in{width:100%;max-width:520px}
+#lang h2{font-size:34px;margin-bottom:6px}
+#lang p{margin:0 0 18px;color:#d9c9e6}
+#lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+#lgrid button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;font-size:17px;padding:0 14px}
+#lgrid button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+#lclose{margin-top:14px;background:transparent;color:#fff;border:1px solid #ffffff55;padding:0 18px}
 </style>
-<header><div><div><h1>Wizard Score</h1><p>Richtig: 20 + 10 pro Stich · Daneben: −10 pro Stich Abweichung</p></div><span id="rnd"></span></div></header>
+<header><div><div><h1>Wizard Score</h1><p data-i="sub"></p></div><div class="hr"><span id="rnd"></span><button id="langb" aria-label="Language"></button></div></div></header>
+<div id="lang" hidden role="dialog" aria-modal="true" aria-labelledby="lt"><div class="in"><h2 id="lt">Wizard Score</h2><p data-i="pick"></p><div id="lgrid"></div><button id="lclose" data-i="close" hidden></button></div></div>
 
 <main>
 
@@ -60,7 +76,7 @@ header p{margin:4px 0 0;color:#d9c9e6;font-size:14px}
 .step output{width:34px;text-align:center;font-family:Outfit,sans-serif;font-size:24px;font-weight:700}
 label.t,.lbl{font-size:13px;color:var(--mute)}
 .vers{display:grid;gap:8px;margin:10px 0 6px}
-.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 12px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 12px}
 .opt b{display:block}
 .bx{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mute)}
 .opt.sq .bx{border-radius:7px}
@@ -74,18 +90,18 @@ label.t,.lbl{font-size:13px;color:var(--mute)}
 .info b{color:var(--acc)}
 </style>
 <section id="setup" class="panel" hidden>
-  <h2 style="font-size:24px">Neues Spiel</h2>
-  <p class="lbl" style="margin:12px 0 0">Welche Version spielt ihr?</p>
+  <h2 style="font-size:24px" data-i="newgame"></h2>
+  <p class="lbl" style="margin:12px 0 0" data-i="whichver"></p>
   <div class="vers" id="vers"></div>
   <div class="own" id="own" hidden>
-    <div><b>Welche Sonderkarten mischt ihr ein?</b><small class="m">Für die Punkte zählen nur Bombe und Wolke. Die Auswahl bestimmt aber die Kartenzahl und damit die Runden.</small></div>
-    <div class="chips"><button id="sall">Alle</button><button id="snone">Keine</button></div>
+    <div><b data-i="whichsp"></b><small class="m" data-i="spnote"></small></div>
+    <div class="chips"><button id="sall" data-i="all"></button><button id="snone" data-i="none"></button></div>
     <div class="sp" id="splist"></div>
   </div>
-  <div class="row" style="margin-top:16px"><span>Anzahl Spieler<small class="m">2 bis 10</small></span><div class="step"><button id="pm" aria-label="Weniger Spieler">−</button><output id="pc"></output><button id="pp" aria-label="Mehr Spieler">+</button></div></div>
+  <div class="row" style="margin-top:16px"><span><span data-i="nplayers"></span><small class="m" data-i="range"></small></span><div class="step"><button id="pm" data-a="fewer">−</button><output id="pc"></output><button id="pp" data-a="more">+</button></div></div>
   <div class="info" id="sinfo"></div>
   <div class="names" id="names"></div>
-  <button class="btn" id="start">Spiel starten</button>
+  <button class="btn" id="start" data-i="start"></button>
 </section>
 
 <style>
@@ -111,7 +127,7 @@ label.t,.lbl{font-size:13px;color:var(--mute)}
 .chips button[disabled]{opacity:.35}
 .end{background:var(--acc);color:#fff;border-radius:16px;padding:18px;margin-top:16px}
 .end .big{font-size:32px}
-.end ol{margin:10px 0 0;padding-left:22px}
+.end ol{margin:10px 0 0;padding-inline-start:22px}
 .ask2{display:grid;gap:8px;margin-top:12px}
 #entry .opt{margin-bottom:4px}
 </style>
@@ -121,22 +137,22 @@ label.t,.lbl{font-size:13px;color:var(--mute)}
   <div class="panel" id="decide" hidden></div>
   <div class="panel" id="entry">
     <h2 style="font-size:24px" id="etitle"></h2>
-    <div class="sum"><span id="dealer"></span><span>Ansagen: <b id="bsum"></b></span><span>Stiche: <b id="tsum"></b></span></div>
-    <button class="opt sq" id="bomb"><span class="bx"></span><span><b>Bombe gespielt</b><small class="m">Der Stich mit der Bombe geht an niemanden, also ein Stich weniger zu vergeben. Gilt auch, wenn der Vampir die Bombe kopiert.</small></span></button>
-    <button class="opt sq" id="cloud"><span class="bx"></span><span><b>Wolke gespielt</b><small class="m">Wer den Stich mit der Wolke gewinnt, ändert seine Ansage um eins nach oben oder unten. Lag die Bombe im selben Stich, gilt die Wolke nicht.</small></span></button>
+    <div class="sum"><span id="dealer"></span><span><span data-i="bids"></span>: <b id="bsum"></b></span><span><span data-i="tricks"></span>: <b id="tsum"></b></span></div>
+    <button class="opt sq" id="bomb"><span class="bx"></span><span><b data-i="bomb_t"></b><small class="m" data-i="bomb_d"></small></span></button>
+    <button class="opt sq" id="cloud"><span class="bx"></span><span><b data-i="cloud_t"></b><small class="m" data-i="cloud_d"></small></span></button>
     <div class="cbox" id="cbox" hidden>
-      <div class="lbl">Wer hat den Wolken-Stich gewonnen?</div><div class="chips" id="cwho"></div>
-      <div class="lbl">Ansage ändern um</div><div class="chips" id="cdir"></div>
+      <div class="lbl" data-i="cloud_who"></div><div class="chips" id="cwho"></div>
+      <div class="lbl" data-i="cloud_ch"></div><div class="chips" id="cdir"></div>
     </div>
     <div id="plist"></div>
     <p class="warn" id="warn"></p>
-    <button class="btn" id="save">Runde speichern</button>
+    <button class="btn" id="save" data-i="saveround"></button>
   </div>
 
 <style>
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left;color:var(--mute)}
+th,td{padding:8px 6px;text-align:end;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:start;color:var(--mute)}
 th{font-weight:600;font-size:13px;color:var(--mute)}
 td small{display:block;font-size:13px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -144,17 +160,17 @@ td small{display:block;font-size:13px}
 .ask{margin-top:10px;font-size:14px}
 </style>
   <div class="panel">
-    <h2 style="font-size:22px">Verlauf</h2>
+    <h2 style="font-size:22px" data-i="history"></h2>
     <p class="lbl" id="vinfo" style="margin:4px 0 0"></p>
     <div class="scroll" style="margin-top:8px"><table id="hist"></table></div>
-    <p id="empty" style="color:var(--mute);font-size:14px;margin:8px 0 0">Noch keine Runde gespielt.</p>
-    <div class="row" style="margin-top:14px"><span>Rundenanzahl<small class="m">Nur ändern, falls ihr bewusst abweicht</small></span><div class="step"><button id="rm" aria-label="Eine Runde weniger">−</button><output id="rc"></output><button id="rpl" aria-label="Eine Runde mehr">+</button></div></div>
+    <p id="empty" style="color:var(--mute);font-size:14px;margin:8px 0 0" data-i="norounds"></p>
+    <div class="row" style="margin-top:14px"><span><span data-i="nrounds"></span><small class="m" data-i="nrnote"></small></span><div class="step"><button id="rm" data-a="fewerr">−</button><output id="rc"></output><button id="rpl" data-a="morer">+</button></div></div>
     <div class="tools">
-      <button class="ghost" id="undo">Letzten Schritt zurück</button>
-      <button class="ghost" id="neu">Neues Spiel</button>
+      <button class="ghost" id="undo" data-i="undo"></button>
+      <button class="ghost" id="neu" data-i="newgame"></button>
     </div>
-    <div class="ask" id="ask" hidden>Spiel wirklich beenden und alles löschen?
-      <div class="tools"><button class="btn" id="yes">Ja, neues Spiel</button><button class="ghost" id="no">Abbrechen</button></div>
+    <div class="ask" id="ask" hidden><span data-i="confirm"></span>
+      <div class="tools"><button class="btn" id="yes" data-i="yesnew"></button><button class="ghost" id="no" data-i="cancel"></button></div>
     </div>
   </div>
 </section>
@@ -164,29 +180,30 @@ footer{max-width:720px;margin:0 auto;padding:8px 16px calc(32px + env(safe-area-
 footer p{margin:6px 0}
 </style>
 <footer>
-  <p>Inoffizieller Punkteblock von Fans, kein Produkt von AMIGO. Wizard ist ein Kartenspiel von Ken Fisher, in Deutschland bei AMIGO erschienen.</p>
-  <p>Ohne Konto und ohne Tracking. Euer Spielstand bleibt nur im Browser dieses Geräts.</p>
-  <p>Impressum: [Name, Anschrift und Kontakt des Betreibers ergänzen]</p>
+  <p data-i="f1"></p>
+  <p data-i="f2"></p>
+  <p><span data-i="f3"></span>: [Name, Anschrift und Kontakt des Betreibers ergänzen]</p>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
 {
-const K='wizard-score-v1',$=id=>document.getElementById(id);
+const K='wizard-score-v1',LK='wizard-score-lang',$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SPC=[
-  {k:'gw',n:'Gestaltenwandler',c:1,d:'Wird beim Ausspielen Narr oder Wizard'},
-  {k:'df',n:'Drache & Fee',c:2,d:'Nur zusammen: Der Drache schlägt alles, außer die Fee liegt im Stich'},
-  {k:'ww',n:'Werwolf',c:1,d:'Wird vor den Ansagen gegen die Trumpfkarte getauscht'},
-  {k:'jo',n:'Jongleur',c:1,d:'Nach dem Stich gibt jeder eine Karte weiter'},
-  {k:'bo',n:'Bombe',c:1,d:'Niemand gewinnt den Stich',pts:1},
-  {k:'wo',n:'Wolke',c:1,d:'Wer den Stich gewinnt, ändert seine Ansage um eins',pts:1},
-  {k:'va',n:'Vampir',c:1,d:'Kopiert die aufgedeckte Trumpfkarte, also auch Bombe oder Wolke',v30:1},
-  {k:'he',n:'Hexe',c:1,d:'Tauscht nach dem Stich eine Handkarte gegen eine Karte aus dem Stich',v30:1}];
+const I=window.WS_I18N,LANGS=window.WS_LANGS;
+let LG=null;try{LG=localStorage.getItem(LK)}catch(e){}
+if(!I[LG])LG=null;
+const t=(k,v)=>{let s=(I[LG||'de']||I.de)[k];if(s==null)s=I.de[k]||k;return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m):s};
+const SPC=[{k:'gw',c:1},{k:'df',c:2},{k:'ww',c:1},{k:'jo',c:1},{k:'bo',c:1,pts:1},{k:'wo',c:1,pts:1},{k:'va',c:1,v30:1},{k:'he',c:1,v30:1}];
+const cname=k=>k==='df'?t('c_dr')+' & '+t('c_fe'):t('c_'+k);
+const clist=ks=>ks.flatMap(k=>k==='df'?[t('c_dr'),t('c_fe')]:[t('c_'+k)]).join(', ');
 const VERS={
-  base:{t:'Grundspiel',d:'60 Karten, ohne Sonderkarten',sp:[]},
-  j20:{t:'Jubiläumsedition 20 Jahre (2016)',d:'60 Karten + 6 Sonderkarten: Drache, Fee, Werwolf, Jongleur, Bombe, Wolke',sp:['df','ww','jo','bo','wo']},
-  j25:{t:'Jubiläumsedition 25 Jahre (2021)',d:'60 Karten + 7 Sonderkarten: Gestaltenwandler, Drache, Fee, Werwolf, Jongleur, Bombe, Wolke',sp:SPC.filter(x=>!x.v30).map(x=>x.k)},
-  j30:{t:'Jubiläumsedition 30 Jahre (2026)',d:'60 Karten + 9 Sonderkarten: zusätzlich Vampir und Hexe',sp:SPC.map(x=>x.k)}};
+  base:{sp:[]},
+  j20:{y:20,year:2016,sp:['df','ww','jo','bo','wo']},
+  j25:{y:25,year:2021,sp:['gw','df','ww','jo','bo','wo']},
+  j30:{y:30,year:2026,sp:SPC.map(x=>x.k)}};
+const vt=k=>k==='base'?t('v_base'):t('v_jub',VERS[k]);
+const vd=k=>{const sp=VERS[k].sp;if(!sp.length)return t('v_base_d');const n=SPC.filter(x=>sp.includes(x.k)).reduce((a,x)=>a+x.c,0);return t('v_d',{n,list:clist(sp)})};
 let S=load()||{};
 S.phase=S.phase||'setup';S.n=S.n||4;S.names=S.names||[];S.players=S.players||[];S.rounds=S.rounds||[];S.out=S.out||[];
 if(!VERS[S.ver]){S.ver='j30';S.sel=null}S.sel=S.sel||VERS[S.ver].sp.slice();
@@ -194,7 +211,7 @@ if(S.players.length&&!S.deck){S.deck=60;S.sp={bomb:true,cloud:true}}
 function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const cfg=()=>{const sel=S.sel.filter(k=>VERS[S.ver].sp.includes(k)),k=SPC.filter(x=>sel.includes(x.k)).reduce((a,x)=>a+x.c,0);return {deck:60+k,res:k?1:0,k,sp:{bomb:sel.includes('bo'),cloud:sel.includes('wo')}}};
-const pts=(b,t)=>b===t?20+10*t:-10*Math.abs(b-t);
+const pts=(b,t2)=>b===t2?20+10*t2:-10*Math.abs(b-t2);
 const eff=(b,c,i)=>b[i]+(c&&c.w===i?c.d:0);
 const rp=(rd,i)=>rd.b[i]==null?null:pts(eff(rd.b,rd.c,i),rd.t[i]);
 const isOut=i=>S.out.some(o=>o.i===i);
@@ -203,19 +220,34 @@ const maxR=()=>Math.floor((S.deck-(S.res||0))/act().length)+(S.extra||0);
 const totals=()=>S.players.map((_,i)=>S.rounds.reduce((a,r)=>a+(rp(r,i)||0),0));
 const sign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const curCloud=()=>S.sp.cloud&&S.cloudOn&&S.cw>=0&&S.cd?{w:S.cw,d:S.cd}:null;
-const stiche=n=>n+' '+(n===1?'Stich':'Stiche');
+const stiche=n=>n===1?t('t1'):t('tn',{n});
+
+function applyLang(){
+  const L=LG||'de';document.documentElement.lang=L;document.documentElement.dir=window.WS_RTL.includes(L)?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
+  $('langb').textContent=(LANGS.find(x=>x[0]===L)||['', 'Deutsch'])[1];$('langb').setAttribute('aria-label',t('lang'));
+}
+function showLang(first){
+  $('lgrid').innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" lang="${c}" aria-pressed="${LG===c}">${n}</button>`).join('');
+  if(!LG)document.querySelector('#lang p').textContent=LANGS.map(([c])=>I[c].lang).join(' · ');
+  $('lclose').hidden=!!first;$('lang').hidden=false;
+}
+$('lgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;LG=b.dataset.l;try{localStorage.setItem(LK,LG)}catch(x){}$('lang').hidden=true;applyLang();render()};
+$('lclose').onclick=()=>{$('lang').hidden=true};
+$('langb').onclick=()=>showLang(false);
 
 function renderSetup(){
-  $('setup').hidden=false;$('play').hidden=true;$('rnd').textContent='Spiel einrichten';
-  $('vers').innerHTML=Object.entries(VERS).map(([k,v])=>`<button class="opt" data-v="${k}" aria-pressed="${S.ver===k}"><span class="bx"></span><span><b>${v.t}</b><small class="m">${v.d}</small></span></button>`).join('');
+  $('setup').hidden=false;$('play').hidden=true;$('rnd').textContent=t('setup');
+  $('vers').innerHTML=Object.keys(VERS).map(k=>`<button class="opt" data-v="${k}" aria-pressed="${S.ver===k}"><span class="bx"></span><span><b>${esc(vt(k))}</b><small class="m">${esc(vd(k))}</small></span></button>`).join('');
   $('own').hidden=S.ver==='base';
-  $('splist').innerHTML=SPC.filter(x=>VERS[S.ver].sp.includes(x.k)).map(x=>`<button class="opt sq" data-s="${x.k}" aria-pressed="${S.sel.includes(x.k)}"><span class="bx"></span><span><b>${x.n}${x.pts?' · zählt für Punkte':''}</b><small class="m">${x.d}</small></span></button>`).join('');
+  $('splist').innerHTML=SPC.filter(x=>VERS[S.ver].sp.includes(x.k)).map(x=>`<button class="opt sq" data-s="${x.k}" aria-pressed="${S.sel.includes(x.k)}"><span class="bx"></span><span><b>${esc(cname(x.k))}${x.pts?' · '+esc(t('counts')):''}</b><small class="m">${esc(t('d_'+x.k))}</small></span></button>`).join('');
   $('pc').textContent=S.n;$('pm').disabled=S.n<=2;$('pp').disabled=S.n>=10;
-  const c=cfg(),sp=[c.sp.bomb&&'Bombe',c.sp.cloud&&'Wolke'].filter(Boolean),rr=Math.floor((c.deck-c.res)/S.n),off=S.n>=3&&S.n<=6?Math.floor(60/S.n):0;
-  $('sinfo').innerHTML=`${c.k?`60 + ${c.k} Sonderkarten = ${c.deck} Karten`:'60 Karten'}, ${S.n} Spieler: <b>${rr} Runden</b>${off&&off!==rr?`<small class="m">Laut Rundenchips der Anleitung ${off} Runden. Mit Sonderkarten reichen die Karten für ${rr}, eine Karte bleibt für den Trumpf.</small>`:''}${S.n<3?'<small class="m">Für 2 Spieler hat die Anleitung keine eigene Regel.</small>':''}${sp.length?`<small class="m">Im Block: ${sp.join(' und ')}</small>`:''}`;
+  const c=cfg(),sp=[c.sp.bomb&&t('c_bo'),c.sp.cloud&&t('c_wo')].filter(Boolean),rr=Math.floor((c.deck-c.res)/S.n),off=S.n>=3&&S.n<=6?Math.floor(60/S.n):0;
+  $('sinfo').innerHTML=`${esc(c.k?t('i_cardssp',{k:c.k,d:c.deck}):t('i_cards',{d:60}))}, ${esc(t('i_players',{n:S.n}))}: <b>${esc(t('i_rounds',{r:rr}))}</b>${off&&off!==rr?`<small class="m">${esc(t('i_off',{o:off,r:rr}))}</small>`:''}${S.n<3?`<small class="m">${esc(t('i_two'))}</small>`:''}${sp.length?`<small class="m">${esc(t('i_block',{list:sp.join(t('and'))}))}</small>`:''}`;
   const keep=[...document.querySelectorAll('#names input')].map(e=>e.value);
   keep.forEach((v,i)=>S.names[i]=v.trim());
-  $('names').innerHTML=Array.from({length:S.n},(_,i)=>`<input id="nm${i}" placeholder="Spieler ${i+1}" value="${esc(S.names[i]||'')}" autocomplete="off">`).join('');
+  $('names').innerHTML=Array.from({length:S.n},(_,i)=>`<input id="nm${i}" placeholder="${esc(t('player',{n:i+1}))}" value="${esc(S.names[i]||'')}" autocomplete="off">`).join('');
 }
 $('vers').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ver=b.dataset.v;S.sel=VERS[S.ver].sp.slice();save();renderSetup()};
 $('splist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;S.sel=S.sel.includes(k)?S.sel.filter(x=>x!==k):[...S.sel,k];save();renderSetup()};
@@ -226,7 +258,7 @@ $('pp').onclick=()=>{S.n=Math.min(10,S.n+1);renderSetup()};
 $('start').onclick=()=>{
   for(let i=0;i<S.n;i++)S.names[i]=($('nm'+i).value||'').trim();
   const c=cfg();S.deck=c.deck;S.res=c.res;S.sp=c.sp;
-  S.players=Array.from({length:S.n},(_,i)=>S.names[i]||'Spieler '+(i+1));
+  S.players=Array.from({length:S.n},(_,i)=>S.names[i]||t('player',{n:i+1}));
   S.rounds=[];S.out=[];S.extra=0;S.ended=false;resetRound();S.phase='play';save();render()};
 function resetRound(){S.bids=S.players.map(()=>0);S.tricks=S.players.map(()=>0);S.bomb=false;S.cloudOn=false;S.cw=-1;S.cd=0}
 
@@ -234,47 +266,48 @@ function renderPlay(){
   $('setup').hidden=true;$('play').hidden=false;
   const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,tot=totals();
   const best=Math.max(...A.map(i=>tot[i])),final=done&&(S.ended||A.length<3);
-  $('rnd').textContent=final?'Spiel beendet':done?'Karten reichen nicht mehr':`Runde ${r} von ${R}`;
-  $('vinfo').textContent=`${S.deck} Karten · ${A.length} Spieler im Spiel${S.out.length?` · ${S.out.length} ausgeschieden`:''}`;
+  $('rnd').textContent=final?t('over'):done?t('cardsout'):t('roundof',{r,R});
+  $('vinfo').textContent=t('vinfo',{d:S.deck,n:A.length})+(S.out.length?t('vout',{k:S.out.length}):'');
   const last=S.rounds.at(-1);
-  $('board').innerHTML=S.players.map((p,i)=>{const o=isOut(i),lv=last?rp(last,i):null;return `<div class="tile${o?' out':''}${!o&&S.rounds.length&&tot[i]===best?' lead':''}"><b>${esc(p)}</b><span class="big">${tot[i]}</span><br><small>${o?'ausgeschieden':lv!=null?'Letzte Runde '+sign(lv):'Punkte'}</small></div>`}).join('');
+  $('board').innerHTML=S.players.map((p,i)=>{const o=isOut(i),lv=last?rp(last,i):null;return `<div class="tile${o?' out':''}${!o&&S.rounds.length&&tot[i]===best?' lead':''}"><b>${esc(p)}</b><span class="big">${tot[i]}</span><br><small>${esc(o?t('out'):lv!=null?t('last',{v:sign(lv)}):t('points'))}</small></div>`}).join('');
   $('entry').hidden=done;
   if(final){
     const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t);
-    $('endbox').innerHTML=`<div class="end"><span class="big">${esc(A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & '))} gewinnt</span><div>mit ${best} Punkten nach ${S.rounds.length} Runden</div><ol>${rank.map(x=>`<li>${esc(x.p)}: ${x.t}${isOut(x.i)?' (ausgeschieden)':''}</li>`).join('')}</ol></div>`;
+    $('endbox').innerHTML=`<div class="end"><span class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</span><div>${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${esc(x.p)}: ${x.t}${isOut(x.i)?' ('+esc(t('out'))+')':''}</li>`).join('')}</ol></div>`;
   }else $('endbox').innerHTML='';
   $('decide').hidden=!(done&&!final);
   if(done&&!final){
     const low=Math.min(...A.map(i=>tot[i])),lows=A.filter(i=>tot[i]===low),k=A.length-1,nr=Math.floor((S.deck-(S.res||0))/k);
-    $('decide').innerHTML=`<h2 style="font-size:22px">Die Karten reichen nicht für Runde ${r}</h2>
-      <p style="margin:6px 0 0">Fliegt der Letztplatzierte raus oder ist das Spiel beendet?</p>
-      <small class="m">Mit ${k} Spielern reichen die ${S.deck} Karten bis Runde ${nr}. Die Punkte bleiben stehen.</small>
-      <div class="ask2">${lows.map(i=>`<button class="btn" data-x="${i}">${esc(S.players[i])} fliegt raus (${low} Punkte)</button>`).join('')}
-      <button class="ghost" data-x="end">Spiel beenden</button></div>${lows.length>1?'<small class="m" style="margin-top:6px">Gleichstand auf dem letzten Platz: wählt, wer rausfliegt.</small>':''}`;
+    $('decide').innerHTML=`<h2 style="font-size:22px">${esc(t('dec_t',{r}))}</h2>
+      <p style="margin:6px 0 0">${esc(t('dec_q'))}</p>
+      <small class="m">${esc(t('dec_i',{k,d:S.deck,nr}))}</small>
+      <div class="ask2">${lows.map(i=>`<button class="btn" data-x="${i}">${esc(t('dec_o',{name:S.players[i],p:low}))}</button>`).join('')}
+      <button class="ghost" data-x="end">${esc(t('endgame'))}</button></div>${lows.length>1?`<small class="m" style="margin-top:6px">${esc(t('tie'))}</small>`:''}`;
   }
   if(!done){
     const cc=curCloud(),dl=A[(r-1)%A.length];
-    $('etitle').textContent=`Runde ${r}: ${r} ${r===1?'Karte':'Karten'} pro Spieler`;
-    $('dealer').innerHTML=`Gibt: <b>${esc(S.players[dl])}</b>`;
+    $('etitle').textContent=r===1?t('et1'):t('etn',{r});
+    $('dealer').innerHTML=`${esc(t('dealer'))} <b>${esc(S.players[dl])}</b>`;
     $('bomb').hidden=!S.sp.bomb;$('cloud').hidden=!S.sp.cloud;
     $('bomb').setAttribute('aria-pressed',!!S.bomb);$('cloud').setAttribute('aria-pressed',!!S.cloudOn);
     $('cbox').hidden=!(S.sp.cloud&&S.cloudOn);
     $('cwho').innerHTML=A.map(i=>`<button data-w="${i}" aria-pressed="${S.cw===i}">${esc(S.players[i])}</button>`).join('');
     const b0=S.cw>=0?S.bids[S.cw]:1;
     $('cdir').innerHTML=`<button data-d="-1" aria-pressed="${S.cd===-1}"${b0<1?' disabled':''}>−1</button><button data-d="1" aria-pressed="${S.cd===1}">+1</button>`;
-    $('plist').innerHTML=A.map(i=>{const p=S.players[i],e=eff(S.bids,cc,i),v=pts(e,S.tricks[i]),ch=cc&&cc.w===i;return `<div class="pl"><div class="n">${esc(p)}<small class="${v>=0?'pos':'neg'}">${sign(v)} Punkte${ch?` · Wolke: Ansage ${e}`:''}</small></div>
-      <div><label class="t">Ansage</label><div class="step"><button data-k="bids" data-i="${i}" data-d="-1" aria-label="Ansage ${esc(p)} weniger">−</button><output>${S.bids[i]}</output><button data-k="bids" data-i="${i}" data-d="1" aria-label="Ansage ${esc(p)} mehr">+</button></div></div>
-      <div><label class="t">Stiche</label><div class="step"><button data-k="tricks" data-i="${i}" data-d="-1" aria-label="Stiche ${esc(p)} weniger">−</button><output>${S.tricks[i]}</output><button data-k="tricks" data-i="${i}" data-d="1" aria-label="Stiche ${esc(p)} mehr">+</button></div></div></div>`}).join('');
+    const bl=esc(t('bid')),tl=esc(t('tricks'));
+    $('plist').innerHTML=A.map(i=>{const p=esc(S.players[i]),e=eff(S.bids,cc,i),v=pts(e,S.tricks[i]),ch=cc&&cc.w===i;return `<div class="pl"><div class="n">${p}<small class="${v>=0?'pos':'neg'}">${esc(t('ptsv',{v:sign(v)}))}${ch?' · '+esc(t('cloudbid',{e})):''}</small></div>
+      <div><label class="t">${bl}</label><div class="step"><button data-k="bids" data-i="${i}" data-d="-1" aria-label="${bl} ${p} −">−</button><output>${S.bids[i]}</output><button data-k="bids" data-i="${i}" data-d="1" aria-label="${bl} ${p} +">+</button></div></div>
+      <div><label class="t">${tl}</label><div class="step"><button data-k="tricks" data-i="${i}" data-d="-1" aria-label="${tl} ${p} −">−</button><output>${S.tricks[i]}</output><button data-k="tricks" data-i="${i}" data-d="1" aria-label="${tl} ${p} +">+</button></div></div></div>`}).join('');
     const bs=A.reduce((a,i)=>a+S.bids[i],0),ts=A.reduce((a,i)=>a+S.tricks[i],0),need=r-(S.sp.bomb&&S.bomb?1:0);
-    $('bsum').textContent=`${bs} von ${r}`;$('tsum').textContent=`${ts} von ${need}`;
-    let w=ts===need?'':ts<need?`Es fehlen noch ${stiche(need-ts)}.`:`${stiche(ts-need)} zu viel eingetragen.`;
-    if(S.sp.cloud&&S.cloudOn&&!cc)w=(w?w+' ':'')+'Bei der Wolke noch Spieler und Richtung wählen.';
+    $('bsum').textContent=t('of',{a:bs,b:r});$('tsum').textContent=t('of',{a:ts,b:need});
+    let w=ts===need?'':ts<need?t('missing',{t:stiche(need-ts)}):t('toomany',{t:stiche(ts-need)});
+    if(S.sp.cloud&&S.cloudOn&&!cc)w=(w?w+' ':'')+t('cloudpick');
     $('warn').textContent=w;$('save').disabled=!!w;
   }
   $('rc').textContent=R;$('rm').disabled=R<=Math.max(1,S.rounds.length);
   const has=S.rounds.length>0;$('empty').hidden=has;$('undo').disabled=!has&&!S.out.length&&!S.ended;
   let run=S.players.map(()=>0);
-  $('hist').innerHTML=has?`<thead><tr><th>Rd.</th>${S.players.map((p,i)=>`<th>${esc(p)}${isOut(i)?' ✕':''}</th>`).join('')}</tr></thead><tbody>${S.rounds.map((rd,k)=>`<tr><td>${k+1}${rd.x?'<small>Bombe</small>':''}${rd.c?'<small>Wolke</small>':''}</td>${S.players.map((_,i)=>{const v=rp(rd,i);if(v==null)return '<td>–</td>';run[i]+=v;const ch=rd.c&&rd.c.w===i;return `<td><b>${run[i]}</b><small class="${v>=0?'pos':'neg'}">${sign(v)} · ${ch?rd.b[i]+'→'+eff(rd.b,rd.c,i):rd.b[i]}/${rd.t[i]}</small></td>`}).join('')}</tr>`).join('')}</tbody>`:'';
+  $('hist').innerHTML=has?`<thead><tr><th>${esc(t('rd'))}</th>${S.players.map((p,i)=>`<th>${esc(p)}${isOut(i)?' ✕':''}</th>`).join('')}</tr></thead><tbody>${S.rounds.map((rd,k)=>`<tr><td>${k+1}${rd.x?'<small>'+esc(t('c_bo'))+'</small>':''}${rd.c?'<small>'+esc(t('c_wo'))+'</small>':''}</td>${S.players.map((_,i)=>{const v=rp(rd,i);if(v==null)return '<td>–</td>';run[i]+=v;const ch=rd.c&&rd.c.w===i;return `<td><b>${run[i]}</b><small class="${v>=0?'pos':'neg'}" dir="ltr">${sign(v)} · ${ch?rd.b[i]+'→'+eff(rd.b,rd.c,i):rd.b[i]}/${rd.t[i]}</small></td>`}).join('')}</tr>`).join('')}</tbody>`:'';
 }
 $('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=S.rounds.length+1,k=b.dataset.k,i=+b.dataset.i;S[k][i]=Math.min(r,Math.max(0,S[k][i]+ +b.dataset.d));if(k==='bids'&&S.cw===i&&S.bids[i]<1&&S.cd===-1)S.cd=0;save();renderPlay()};
 $('bomb').onclick=()=>{S.bomb=!S.bomb;save();renderPlay()};
@@ -296,7 +329,8 @@ $('neu').onclick=()=>{$('ask').hidden=false};
 $('no').onclick=()=>{$('ask').hidden=true};
 $('yes').onclick=()=>{$('ask').hidden=true;S.phase='setup';S.rounds=[];S.out=[];S.ended=false;save();render()};
 function render(){S.phase==='play'&&S.players.length?renderPlay():renderSetup()}
-render();
+applyLang();render();
+if(!LG)showLang(true);
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
