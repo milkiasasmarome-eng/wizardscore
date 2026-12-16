@@ -162,6 +162,20 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
   <div class="names" id="names"></div>
   <button class="btn" id="start" data-i="start"></button>
 </section>
+<style>
+#hall table td:first-child{color:var(--ink);font-weight:600}
+#hall td .av{width:24px;height:24px;font-size:12px;margin-inline-end:8px;vertical-align:middle}
+#hall .w1{color:var(--gold)}
+</style>
+<section id="hall" class="panel" hidden>
+  <h2 style="font-size:24px" data-i="hall_t"></h2>
+  <div class="scroll" style="margin-top:8px"><table id="halltab"></table></div>
+  <p id="hallnone" class="lbl" style="margin:6px 0 0" data-i="hall_none"></p>
+  <div class="tools"><button class="ghost" id="hallclr" data-i="hall_clear"></button></div>
+  <div class="ask" id="hallask" hidden><span data-i="hall_conf"></span>
+    <div class="tools"><button class="btn" id="hallyes" data-i="hall_clear"></button><button class="ghost" id="hallno" data-i="cancel"></button></div>
+  </div>
+</section>
 
 <style>
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:-28px;position:relative}
@@ -374,7 +388,7 @@ $('lclose').onclick=()=>{$('lang').hidden=true};
 $('langb').onclick=()=>showLang(false);
 
 function renderSetup(){
-  $('setup').hidden=false;$('play').hidden=true;$('rnd').textContent=t('setup');$('prog').hidden=true;
+  $('setup').hidden=false;$('play').hidden=true;$('rnd').textContent=t('setup');$('prog').hidden=true;playing=false;wake(false);renderHall();
   $('vers').innerHTML=Object.keys(VERS).map(k=>`<button class="opt" data-v="${k}" aria-pressed="${S.ver===k}"><span class="bx"></span><span><b>${esc(vt(k))}</b><small class="m">${esc(vd(k))}</small></span></button>`).join('');
   $('own').hidden=S.ver==='base';
   $('splist').innerHTML=SPC.filter(x=>VERS[S.ver].sp.includes(x.k)).map(x=>`<button class="opt sq" data-s="${x.k}" aria-pressed="${S.sel.includes(x.k)}"><span class="bx"></span><span><b>${esc(cname(x.k))}${x.pts?' · '+esc(t('counts')):''}</b><small class="m">${esc(t('d_'+x.k))}</small></span></button>`).join('');
@@ -398,9 +412,57 @@ $('start').onclick=()=>{
   for(let i=0;i<S.n;i++)S.names[i]=($('nm'+i).value||'').trim();
   const c=cfg();S.deck=c.deck;S.res=c.res;S.sp=c.sp;
   S.players=Array.from({length:S.n},(_,i)=>S.names[i]||t('player',{n:i+1}));
-  S.rounds=[];S.out=[];S.extra=0;S.ended=false;resetRound();S.phase='play';save();render();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
+  S.rounds=[];S.out=[];S.extra=0;S.ended=false;S.gid=Date.now()+'-'+Math.random().toString(36).slice(2,7);resetRound();S.phase='play';save();render();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 function resetRound(){S.bids=S.players.map(()=>0);S.tricks=S.players.map(()=>0);S.bomb=false;S.cloudOn=false;S.cw=-1;S.cd=0}
 
+const HK='wizard-score-hall';
+function loadHall(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return []}}
+function saveHall(h){try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){}}
+function renderHall(){
+  const H=loadHall(),m=new Map();
+  H.forEach(g=>g.p.forEach(x=>{const k=x.n.trim().toLowerCase();const r=m.get(k)||{n:x.n.trim(),g:0,w:0,s:0};r.g++;r.s+=x.t;if(x.w)r.w++;m.set(k,r)}));
+  const rows=[...m.values()].sort((a,b)=>b.w-a.w||b.s/b.g-a.s/a.g);
+  $('hall').hidden=false;$('hallnone').hidden=!!rows.length;$('hallclr').parentElement.hidden=!rows.length;
+  $('halltab').innerHTML=rows.length?`<thead><tr><th></th><th>${esc(t('hall_g'))}</th><th>${esc(t('hall_w'))}</th><th>${esc(t('hall_avg'))}</th></tr></thead><tbody>${rows.map((r,k)=>`<tr><td>${av(r.n,k)}${esc(r.n)}</td><td>${r.g}</td><td class="${k===0&&r.w?'w1':''}"><b>${r.w}</b></td><td>${Math.round(r.s/r.g)}</td></tr>`).join('')}</tbody>`:'';
+}
+$('hallclr').onclick=()=>{$('hallask').hidden=false};
+$('hallno').onclick=()=>{$('hallask').hidden=true};
+$('hallyes').onclick=()=>{saveHall([]);$('hallask').hidden=true;renderHall()};
+let wl=null;
+async function wake(on){try{if(on&&!wl&&'wakeLock' in navigator&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const x=wl;wl=null;await x.release()}}catch(e){}}
+let playing=false;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake(playing)});
+async function shareImage(){
+  try{await document.fonts.ready}catch(e){}
+  const tot=totals(),A=act(),best=Math.max(...A.map(i=>tot[i]));
+  const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t).slice(0,10);
+  const W=1080,H=Math.max(1350,760+rank.length*96),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const rtl=document.documentElement.dir==='rtl';x.direction=rtl?'rtl':'ltr';
+  x.fillStyle='#1b0f2e';x.fillRect(0,0,W,H);
+  let sd=7;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  for(let k=0;k<140;k++){x.globalAlpha=.25+rnd()*.6;x.fillStyle=rnd()<.2?'#ffd98a':'#fff';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.4+.6,0,7);x.fill()}
+  x.globalAlpha=1;
+  const spark=(cx,cy,r,f)=>{x.fillStyle=f;x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r*.24,cy-r*.24);x.lineTo(cx+r,cy);x.lineTo(cx+r*.24,cy+r*.24);x.lineTo(cx,cy+r);x.lineTo(cx-r*.24,cy+r*.24);x.lineTo(cx-r,cy);x.lineTo(cx-r*.24,cy-r*.24);x.closePath();x.fill()};
+  [['#3d7bfd',-33,46],['#23b26d',-11,52],['#f5b72a',11,52],['#f0473f',33,46]].forEach(([f,a,d])=>{x.save();x.translate(W/2,250);x.scale(1.7,1.7);x.rotate(a*Math.PI/180);x.translate(0,-d);x.fillStyle=f;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.roundRect(-22,-32,44,64,7);x.fill();x.stroke();spark(0,0,12.6,'#fff');x.restore()});
+  x.save();x.translate(W/2-60,300);x.scale(5,5);x.fillStyle='#ffc23d';x.fill(new Path2D('M3 17h18l1.5-10-5.5 4L12 4 7 11 1.5 7Z'));x.restore();
+  x.textAlign='center';x.fillStyle='#fff';
+  const fit=(txt,max,size,weight)=>{let z=size;do{x.font=`${weight} ${z}px Outfit, Inter, system-ui, sans-serif`;z-=4}while(x.measureText(txt).width>max&&z>28);};
+  const wt=t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')});fit(wt,W-140,88,700);x.fillText(wt,W/2,530);
+  x.fillStyle='#d8cbe8';x.font='500 38px Inter, system-ui, sans-serif';x.fillText(t('winsw',{p:best,r:S.rounds.length}),W/2,600);
+  let y=680;
+  rank.forEach((r,k)=>{x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect(110,y,W-220,80,20);x.fill();
+    const ax=rtl?W-160:160;x.fillStyle=col(r.i);x.beginPath();x.arc(ax,y+40,26,0,7);x.fill();
+    x.fillStyle='#fff';x.textAlign='center';x.font='700 26px Outfit, Inter, sans-serif';x.fillText(ini(r.p,r.i),ax,y+49);
+    x.textAlign=rtl?'right':'left';x.font='600 36px Inter, system-ui, sans-serif';x.fillText(`${k+1}. ${r.p}`,rtl?W-205:205,y+52);
+    x.textAlign=rtl?'left':'right';x.font='700 42px Outfit, Inter, sans-serif';x.fillStyle=k===0?'#ffc23d':'#fff';x.fillText(String(r.t),rtl?150:W-150,y+54);
+    y+=96});
+  x.textAlign='center';x.fillStyle='#ffc23d';x.font='700 40px Outfit, Inter, sans-serif';x.fillText('wizardscore.de',W/2,H-70);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;
+  const file=new File([blob],'wizard-score.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Wizard Score',text:wt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wizard-score.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+}
+$('endbox').onclick=e=>{if(e.target.closest('#shareb'))shareImage()};
 function statsHTML(rank){
   const cards=rank.map(x=>{const i=x.i,pl=S.rounds.map((rd,k)=>({k,v:rp(rd,i),h:hit(rd,i)})).filter(o=>o.v!=null);if(!pl.length)return '';
     const h=pl.filter(o=>o.h).length,pc=Math.round(h/pl.length*100),b=pl.reduce((a,o)=>o.v>a.v?o:a),w=pl.reduce((a,o)=>o.v<a.v?o:a);
@@ -415,6 +477,9 @@ function renderPlay(){
   $('setup').hidden=true;$('play').hidden=false;
   const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,tot=totals();
   const best=Math.max(...A.map(i=>tot[i])),final=done&&(S.ended||A.length<3);
+  if(!S.gid)S.gid=Date.now()+'-'+Math.random().toString(36).slice(2,7);
+  {const H=loadHall(),has=H.some(g=>g.id===S.gid);if(final&&!has){H.push({id:S.gid,d:Date.now(),p:S.players.map((n,i)=>({n,t:tot[i],w:A.includes(i)&&tot[i]===best}))});saveHall(H)}else if(!final&&has)saveHall(H.filter(g=>g.id!==S.gid))}
+  $('hall').hidden=true;playing=!final;wake(playing);
   $('rnd').textContent=final?t('over'):done?t('cardsout'):t('roundof',{r,R});
   $('prog').hidden=false;$('prog').firstElementChild.style.width=Math.min(100,S.rounds.length/Math.max(R,1)*100)+'%';
   $('vinfo').textContent=t('vinfo',{d:S.deck,n:A.length})+(S.out.length?t('vout',{k:S.out.length}):'');
@@ -427,7 +492,7 @@ function renderPlay(){
   $('entry').hidden=done;
   if(final){
     const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t);
-    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div><div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol></div>`+statsHTML(rank);
+    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div><div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map(x=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol><button class="btn" id="shareb" style="margin-top:18px;max-width:340px">${esc(t('share'))}</button></div>`+statsHTML(rank);
   }else $('endbox').innerHTML='';
   $('decide').hidden=!(done&&!final);
   if(done&&!final){
