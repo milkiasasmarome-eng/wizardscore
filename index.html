@@ -489,6 +489,46 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   <p data-i="f2"></p>
   <p><a href="impressum.html" data-i="f3"></a> · <a href="datenschutz.html" data-i="f4"></a><span id="instf"> · <a href="#" id="instl" data-i="inst_t"></a></span></p>
 </footer>
+<style>
+html{scroll-padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#guideDock[hidden]{display:none}#guideDock{position:fixed;inset-inline:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:6px 12px calc(6px + env(safe-area-inset-bottom));pointer-events:none}
+#guideOpen{pointer-events:auto;background:var(--night);color:white;display:flex;align-items:center;gap:8px;border-radius:32px;border:1px solid #ffffff50;box-shadow:0 3px 14px #120a1c42;padding:0 18px;font-size:15px;font-weight:600}
+#guideOpen svg{color:var(--gold)}
+#guide{width:min(94vw,540px);max-width:100%;max-height:88vh;max-height:88dvh;background:var(--card);color:var(--ink);border:0;padding:0;border-radius:23px;overflow:auto;overscroll-behavior:contain}
+#guide::backdrop{background:#100921b8}
+html:has(#guide[open]){overflow:hidden}
+#guideHead{display:flex;align-items:center;gap:10px;padding:12px 14px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+#guideHead h2{flex:1;font-size:22px;overflow-wrap:anywhere}
+#guideHead button{background:var(--soft);width:44px;flex:none;border-radius:50%;font-size:24px}
+[dir=rtl] #guideBack{transform:scaleX(-1)}
+#guideBody{padding:14px 16px 18px;overflow-wrap:anywhere}
+#guideBody h3{font-size:14px;margin:12px 0 7px;color:var(--mute)}
+#guideBody h3:first-child{margin-top:0}
+.guideGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.guideGrid button{background:var(--soft);padding:7px 3px;font-size:13px;font-weight:600;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:4px;hyphens:auto}
+.guideGrid button:hover{box-shadow:inset 0 0 0 2px var(--acc)}
+.guideGrid span{max-width:100%}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.guideNum{direction:ltr;display:grid;place-items:center;width:44px;height:44px;background:var(--night);color:var(--gold);border-radius:11px;font:bold 15px Outfit,sans-serif}
+#guideBody p{margin:8px 0;line-height:1.55}
+#guideBody .guideHint{font-size:14px;color:var(--mute)}
+#guideBody .guideArt{display:block;margin:0 auto 16px}
+#guideBody .reveal{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+#guideBody .reveal h3{margin:0 0 4px}
+#guideBody .reveal p{margin:0}
+@media(max-width:375px){.guideGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#toast.show{bottom:calc(66px + env(safe-area-inset-bottom))}
+</style>
+<div id="guideDock" hidden>
+  <button id="guideOpen" type="button" aria-haspopup="dialog" aria-controls="guide">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>
+    <span id="guideLabel"></span>
+  </button>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div id="guideHead"><button id="guideBack" hidden type="button">←</button><h2 id="guideTitle"></h2><button id="guideClose" type="button" autofocus>×</button></div>
+  <div id="guideBody"></div>
+</dialog>
 
 <div id="inst" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="instt">
   <div class="in panel">
@@ -606,8 +646,58 @@ function applyLang(){
   $('langb').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'+esc((LANGS.find(x=>x[0]===L)||['','Deutsch'])[1]);
   $('langb').setAttribute('aria-label',t('lang'));
   $('place').placeholder=t('place_ph');
+  $('guideDock').hidden=!LG||!window.WS_GUIDE?.[HL];
+  if(!$('guideDock').hidden){
+    $('guideLabel').textContent=window.WS_GUIDE[HL].title;
+    $('guideClose').setAttribute('aria-label',t('close'));
+    $('guideBack').setAttribute('aria-label',window.WS_GUIDE[HL].title);
+  }
   $('undo').setAttribute('aria-label',((I[HL]||I.de).undo)||I.de.undo);
 }
+// Keine Auswahl speichern: Bei jedem Öffnen ist nur die Übersicht sichtbar.
+const guideCards=[
+  ['numbers',null,'suit'],['narr','narr','none'],['wizard','wizard','choose'],
+  ['gw','gestaltenwandler','choose'],['dr','drache','choose'],['fe','fee-ohne-drache','none'],
+  ['ww','werwolf','choose'],['jo','jongleur','choose'],['bo','bombe','none'],
+  ['wo','wolke','choose'],['va','vampir','choose'],['he','hexe','none']
+];
+function showGuide(key,focusKey){
+  const g=window.WS_GUIDE[BASE[LG]||LG],dialog=$('guide');
+  const label=k=>k==='numbers'?g.num:k==='narr'?g.fool:k==='wizard'?'Wizard':t('c_'+k);
+  const card=guideCards.find(([id])=>id===key);
+  $('guideBack').hidden=!card;
+  $('guideTitle').textContent=card?label(key):g.title;
+  if(card){
+    const [,icon,reveal]=card;
+    const tip=window.WS_GUIDE_TIPS?.[LG]?.[key];
+    $('guideBody').innerHTML=imgStk(stickerSrc(icon),108,'guideArt')+
+      (tip?`<strong>${esc(tip)}</strong>`:'')+`<p>${esc(g[key])}</p><div class="reveal"><h3>${esc(g.reveal)}</h3><p>${esc(g[reveal])}</p></div>`;
+    $('guideBack').dataset.from=key;
+    $('guideBack').focus();
+  }else{
+    const options=window.WS_GUIDE_INTRO[LG];
+    const grid=items=>`<div class="guideGrid">${items.map(([id,icon])=>`<button type="button" data-guide="${id}">${icon?imgStk(stickerSrc(icon),44):'<span class="guideNum" aria-hidden="true">1–13</span>'}<span>${esc(label(id)).replace("Gestaltenwandler","Gestalten&shy;wandler")}</span></button>`).join('')}</div>`;
+    $('guideBody').innerHTML=(options?`<strong>${esc(options[S.lineGame%options.length])}</strong>`:'')+
+      `<h3>${esc(g.basic)}</h3>${grid(guideCards.slice(0,3))}<h3>${esc(g.special)}</h3><p class="guideHint">${esc(g.intro)}</p>${grid(guideCards.slice(3))}`;
+    delete $('guideBack').dataset.from;
+  }
+  dialog.scrollTop=0;
+  if(focusKey){
+    const target=dialog.querySelector(`[data-guide="${focusKey}"]`);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest'});
+  }
+}
+$('guideOpen').onclick=()=>{showGuide();$('guide').showModal();$('guide').scrollTop=0};
+$('guideBody').onclick=e=>{const b=e.target.closest('[data-guide]');if(b)showGuide(b.dataset.guide)};
+$('guideBack').onclick=()=>showGuide(null,$('guideBack').dataset.from);
+$('guideClose').onclick=()=>$('guide').close();
+$('guide').onclick=e=>{
+  if(e.target!==$('guide'))return;
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
+};
+$('guide').onclose=()=>{if(!$('guide').open){$('guideBody').replaceChildren();$('guideTitle').textContent='';delete $('guideBack').dataset.from}};
 function showLang(first){
   if(!LG)document.querySelector('#lang p').textContent=LANGS.filter(([c])=>!BASE[c]).map(([c])=>I[c].lang).join(' · ');
   $('lgrid').innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" lang="${c}" aria-pressed="${LG===c}">${n}</button>`).join('');
