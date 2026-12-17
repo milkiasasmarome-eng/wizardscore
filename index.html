@@ -162,6 +162,7 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
   <div class="info" id="sinfo"></div>
   <button class="opt sq" id="noeven" style="margin-top:12px"><span class="bx"></span><span><b data-i="ne_t"></b><small class="m" data-i="ne_d"></small></span></button>
   <div class="names" id="names"></div>
+  <label class="nm place"><span aria-hidden="true">📍</span><input id="place" maxlength="40" autocomplete="off" enterkeyhint="done" data-a="place_l"></label>
   <button class="btn" id="start" data-i="start"></button>
 </section>
 <style>
@@ -169,14 +170,29 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 #hall td .av{width:24px;height:24px;font-size:12px;margin-inline-end:8px;vertical-align:middle}
 #hall .w1{color:var(--gold)}
 #games .gh{font-size:18px;margin:18px 0 8px}
-.games{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.games li{background:var(--soft);border-radius:14px;padding:10px 12px}
-.games .gm{font-size:13px;color:var(--mute);margin-bottom:4px}
-.games .gr{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+.games{display:grid;gap:8px}
+.games details{background:var(--soft);border-radius:14px}
+.games summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px;min-height:48px;cursor:pointer;list-style:none}
+.games summary::-webkit-details-marker{display:none}
+.games summary::after{content:'›';font-size:20px;color:var(--mute);transition:transform .15s;grid-column:4}
+.games details[open] summary::after{transform:rotate(90deg)}
+.games .gd{font-weight:700;font-variant-numeric:tabular-nums}
+.games .gl{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.games .gwn{color:var(--gold);font-weight:700;white-space:nowrap}
+.games .cr{width:14px;height:12px;fill:var(--gold);vertical-align:-1px;margin-inline-end:4px}
+.games .gb{padding:0 12px 12px}
+.games .gm{font-size:13px;color:var(--mute);margin:0 0 8px}
+.games .gr{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.games .gr li{display:flex;align-items:center;gap:8px}
+.games .gr li>span:not(.av){flex:1}
+.games .gr .av{flex:none}
 .games .gr b{font-variant-numeric:tabular-nums}
+.games .gr .av{width:24px;height:24px;font-size:12px}
 .games .gw{color:var(--gold);font-weight:700}
-.games .gw .cr{width:14px;height:12px;fill:var(--gold);vertical-align:-1px;margin-inline-end:4px}
 .games .go{opacity:.6}
+.games .gp{background:var(--card)}
+.nm.place{margin:-6px 0 16px}
+.nm.place input,.games .gp input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;min-height:38px;outline:none}
 #gamesmore{margin-top:10px;width:100%}
 </style>
 <section id="hall" class="panel" hidden>
@@ -428,6 +444,7 @@ function applyLang(){
   document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
   $('langb').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'+esc((LANGS.find(x=>x[0]===L)||['','Deutsch'])[1]);
   $('langb').setAttribute('aria-label',t('lang'));
+  $('place').placeholder=t('place_ph');
   $('undo').setAttribute('aria-label',((I[HL]||I.de).undo)||I.de.undo);
 }
 function showLang(first){
@@ -444,6 +461,7 @@ function renderSetup(){
   $('vers').innerHTML=Object.keys(VERS).map(k=>`<button class="opt" data-v="${k}" aria-pressed="${S.ver===k}"><span class="bx"></span><span><b>${esc(vt(k))}</b><small class="m">${esc(vd(k))}</small></span></button>`).join('');
   $('own').hidden=S.ver==='base';
   $('splist').innerHTML=SPC.filter(x=>VERS[S.ver].sp.includes(x.k)).map(x=>`<button class="opt sq" data-s="${x.k}" aria-pressed="${S.sel.includes(x.k)}"><span class="bx"></span>${imgStk(cardStk(x.k),44)}<span><b>${esc(cname(x.k))}${x.pts?' · '+esc(t('counts')):''}</b><small class="m">${esc(t('d_'+x.k))}</small></span></button>`).join('');
+  {const pl=$('place');if(document.activeElement!==pl){let v=S.place;if(v==null)try{v=localStorage.getItem('wizard-score-place')||''}catch(e){v=''}pl.value=v||''}}
   $('pc').textContent=S.n;$('pm').disabled=S.n<=2;$('pp').disabled=S.n>=10;$('noeven').setAttribute('aria-pressed',!!S.noEven);
   const c=cfg(),sp=[c.sp.bomb&&t('c_bo'),c.sp.cloud&&t('c_wo')].filter(Boolean),rr=Math.floor((c.deck-c.res)/S.n),off=S.n>=3&&S.n<=6?Math.floor(60/S.n):0;
   $('sinfo').innerHTML=`${esc(c.k?t('i_cardssp',{k:c.k,d:c.deck}):t('i_cards',{d:60}))}, ${esc(t('i_players',{n:S.n}))}: <b>${esc(t('i_rounds',{r:rr}))}</b>${off&&off!==rr?`<small class="m">${esc(t('i_off',{o:off,r:rr}))}</small>`:''}${S.n<3?`<small class="m">${esc(t('i_two'))}</small>`:''}${sp.length?`<small class="m">${esc(t('i_block',{list:sp.join(t('and'))}))}</small>`:''}`;
@@ -460,7 +478,10 @@ $('noeven').onclick=()=>{S.noEven=!S.noEven;save();renderSetup()};
 $('noeven2').onclick=()=>{S.noEven=!S.noEven;save();renderPlay()};
 $('pm').onclick=()=>{S.n=Math.max(2,S.n-1);renderSetup()};
 $('pp').onclick=()=>{S.n=Math.min(10,S.n+1);renderSetup()};
+const PK='wizard-score-place';
+$('place').oninput=e=>{S.place=e.target.value;save();try{localStorage.setItem(PK,e.target.value.trim())}catch(x){}};
 $('start').onclick=()=>{
+  S.place=($('place').value||'').trim().slice(0,40);
   for(let i=0;i<S.n;i++)S.names[i]=($('nm'+i).value||'').trim();
   const c=cfg();S.deck=c.deck;S.res=c.res;S.sp=c.sp;
   S.players=Array.from({length:S.n},(_,i)=>S.names[i]||t('player',{n:i+1}));
@@ -475,13 +496,19 @@ function renderHall(){
   H.forEach(g=>g.p.forEach(x=>{const k=x.n.trim().toLowerCase();const r=m.get(k)||{n:x.n.trim(),g:0,w:0,s:0};r.g++;r.s+=x.t;if(x.w)r.w++;m.set(k,r)}));
   const rows=[...m.values()].sort((a,b)=>b.w-a.w||b.s/b.g-a.s/a.g);
   $('hall').hidden=false;$('hallnone').hidden=!!rows.length;$('hallclr').parentElement.hidden=!rows.length;
-  const G=[...H].sort((a,b)=>b.d-a.d),show=hallAll?G:G.slice(0,5),loc=document.documentElement.lang||'de';
-  const fd=d=>{try{const x=new Date(d);return x.toLocaleDateString(loc,{day:'2-digit',month:'2-digit',year:'2-digit'})+' · '+x.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
-  $('games').innerHTML=G.length?`<h3 class="gh">${esc(t('games_t'))}</h3><ol class="games">${show.map(g=>`<li><div class="gm">${esc(fd(g.d))}${g.r?' · '+esc(t('games_r',{r:g.r})):''}</div><div class="gr">${[...g.p].sort((a,b)=>b.t-a.t).map(x=>`<span class="${x.w?'gw':''}${x.o?' go':''}">${x.w?CROWN:''}${esc(x.n)} <b>${x.t}</b></span>`).join('')}</div></li>`).join('')}</ol>${G.length>5?`<button class="ghost" id="gamesmore">${esc(hallAll?t('games_less'):t('games_all',{n:G.length}))}</button>`:''}`:'';
+  const G=[...H].sort((a,b)=>b.d-a.d),show=hallAll?G:G.slice(0,10),loc=document.documentElement.lang||'de';
+  const fdt=(d,o)=>{try{return new Date(d).toLocaleString(loc,o)}catch(e){return ''}};
+  $('games').innerHTML=G.length?`<h3 class="gh">${esc(t('games_t'))}</h3><div class="games">${show.map(g=>{const ps=[...g.p].sort((a,b)=>b.t-a.t),wn=ps.filter(x=>x.w);
+    return `<details data-g="${esc(g.id)}"${openG===g.id?' open':''}><summary><span class="gd">${esc(fdt(g.d,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</span><span class="gl">${g.loc?'📍 '+esc(g.loc):''}</span><span class="gwn">${wn.length?CROWN+esc(wn.map(x=>x.n).join(' & '))+' <b>'+wn[0].t+'</b>':''}</span></summary>
+      <div class="gb"><p class="gm">${esc(fdt(g.d,{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}${g.r?' · '+esc(t('games_r',{r:g.r})):''}${g.v&&VERS[g.v]?' · '+esc(vt(g.v)):''}</p>
+      <ol class="gr">${ps.map((x,k)=>`<li class="${x.w?'gw':''}${x.o?' go':''}">${av(x.n,k)}<span>${esc(x.n)}${x.o?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol>
+      <label class="nm gp"><span aria-hidden="true">📍</span><input data-gl="${esc(g.id)}" value="${esc(g.loc||'')}" maxlength="40" placeholder="${esc(t('place_ph'))}" aria-label="${esc(t('games_loc'))}" autocomplete="off" enterkeyhint="done"></label></div></details>`}).join('')}</div>${G.length>10?`<button class="ghost" id="gamesmore">${esc(hallAll?t('games_less'):t('games_older',{n:G.length-10}))}</button>`:''}`:'';
   $('halltab').innerHTML=rows.length?`<thead><tr><th></th><th>${esc(t('hall_g'))}</th><th>${esc(t('hall_w'))}</th><th>${esc(t('hall_avg'))}</th></tr></thead><tbody>${rows.map((r,k)=>`<tr><td>${av(r.n,k)}${esc(r.n)}</td><td>${r.g}</td><td class="${k===0&&r.w?'w1':''}"><b>${r.w}</b></td><td>${Math.round(r.s/r.g)}</td></tr>`).join('')}</tbody>`:'';
 }
-let hallAll=false;
+let hallAll=false,openG=null;
 $('games').onclick=e=>{if(e.target.closest('#gamesmore')){hallAll=!hallAll;renderHall()}};
+$('games').addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'){if(d.open)openG=d.dataset.g;else if(openG===d.dataset.g)openG=null}},true);
+$('games').addEventListener('change',e=>{const i=e.target.closest('[data-gl]');if(!i)return;const H=loadHall(),g=H.find(x=>x.id===i.dataset.gl);if(g){g.loc=i.value.trim().slice(0,40);saveHall(H);openG=g.id;renderHall()}});
 $('hallclr').onclick=()=>{$('hallask').hidden=false};
 $('hallno').onclick=()=>{$('hallask').hidden=true};
 $('hallyes').onclick=()=>{saveHall([]);$('hallask').hidden=true;renderHall()};
@@ -659,7 +686,7 @@ function renderPlay(){
   const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,tot=totals();
   const best=Math.max(...A.map(i=>tot[i])),final=done&&(S.ended||A.length<3);
   if(!S.gid)S.gid=Date.now()+'-'+Math.random().toString(36).slice(2,7);
-  {const H=loadHall(),has=H.some(g=>g.id===S.gid);if(final&&!has){setTimeout(party,300);H.push({id:S.gid,d:Date.now(),r:S.rounds.length,v:S.ver,p:S.players.map((n,i)=>({n,t:tot[i],w:A.includes(i)&&tot[i]===best,o:isOut(i)?1:0}))});saveHall(H)}else if(!final&&has)saveHall(H.filter(g=>g.id!==S.gid))}
+  {const H=loadHall(),has=H.some(g=>g.id===S.gid);if(final&&!has){setTimeout(party,300);H.push({id:S.gid,d:Date.now(),r:S.rounds.length,v:S.ver,loc:S.place||'',p:S.players.map((n,i)=>({n,t:tot[i],w:A.includes(i)&&tot[i]===best,o:isOut(i)?1:0}))});saveHall(H)}else if(!final&&has)saveHall(H.filter(g=>g.id!==S.gid))}
   $('hall').hidden=true;playing=!final;wake(playing);
   $('rnd').textContent=final?t('over'):done?t('cardsout'):t('roundof',{r,R});
   $('prog').hidden=false;$('prog').firstElementChild.style.width=Math.min(100,S.rounds.length/Math.max(R,1)*100)+'%';
