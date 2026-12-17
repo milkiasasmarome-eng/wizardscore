@@ -168,11 +168,22 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 #hall table td:first-child{color:var(--ink);font-weight:600}
 #hall td .av{width:24px;height:24px;font-size:12px;margin-inline-end:8px;vertical-align:middle}
 #hall .w1{color:var(--gold)}
+#games .gh{font-size:18px;margin:18px 0 8px}
+.games{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.games li{background:var(--soft);border-radius:14px;padding:10px 12px}
+.games .gm{font-size:13px;color:var(--mute);margin-bottom:4px}
+.games .gr{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+.games .gr b{font-variant-numeric:tabular-nums}
+.games .gw{color:var(--gold);font-weight:700}
+.games .gw .cr{width:14px;height:12px;fill:var(--gold);vertical-align:-1px;margin-inline-end:4px}
+.games .go{opacity:.6}
+#gamesmore{margin-top:10px;width:100%}
 </style>
 <section id="hall" class="panel" hidden>
   <h2 style="font-size:24px" data-i="hall_t"></h2>
   <div class="scroll" style="margin-top:8px"><table id="halltab"></table></div>
   <p id="hallnone" class="lbl" style="margin:6px 0 0" data-i="hall_none"></p>
+  <div id="games"></div>
   <div class="tools"><button class="ghost" id="hallclr" data-i="hall_clear"></button></div>
   <div class="ask" id="hallask" hidden><span data-i="hall_conf"></span>
     <div class="tools"><button class="btn" id="hallyes" data-i="hall_clear"></button><button class="ghost" id="hallno" data-i="cancel"></button></div>
@@ -458,14 +469,19 @@ function resetRound(){S.bids=S.players.map(()=>0);S.tricks=S.players.map(()=>0);
 
 const HK='wizard-score-hall';
 function loadHall(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return []}}
-function saveHall(h){try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){}}
+function saveHall(h){for(let k=0;k<20;k++){try{localStorage.setItem(HK,JSON.stringify(h));return}catch(e){if(h.length<20)return;h=h.slice(Math.ceil(h.length*.1))}}}
 function renderHall(){
   const H=loadHall(),m=new Map();
   H.forEach(g=>g.p.forEach(x=>{const k=x.n.trim().toLowerCase();const r=m.get(k)||{n:x.n.trim(),g:0,w:0,s:0};r.g++;r.s+=x.t;if(x.w)r.w++;m.set(k,r)}));
   const rows=[...m.values()].sort((a,b)=>b.w-a.w||b.s/b.g-a.s/a.g);
   $('hall').hidden=false;$('hallnone').hidden=!!rows.length;$('hallclr').parentElement.hidden=!rows.length;
+  const G=[...H].sort((a,b)=>b.d-a.d),show=hallAll?G:G.slice(0,5),loc=document.documentElement.lang||'de';
+  const fd=d=>{try{const x=new Date(d);return x.toLocaleDateString(loc,{day:'2-digit',month:'2-digit',year:'2-digit'})+' · '+x.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+  $('games').innerHTML=G.length?`<h3 class="gh">${esc(t('games_t'))}</h3><ol class="games">${show.map(g=>`<li><div class="gm">${esc(fd(g.d))}${g.r?' · '+esc(t('games_r',{r:g.r})):''}</div><div class="gr">${[...g.p].sort((a,b)=>b.t-a.t).map(x=>`<span class="${x.w?'gw':''}${x.o?' go':''}">${x.w?CROWN:''}${esc(x.n)} <b>${x.t}</b></span>`).join('')}</div></li>`).join('')}</ol>${G.length>5?`<button class="ghost" id="gamesmore">${esc(hallAll?t('games_less'):t('games_all',{n:G.length}))}</button>`:''}`:'';
   $('halltab').innerHTML=rows.length?`<thead><tr><th></th><th>${esc(t('hall_g'))}</th><th>${esc(t('hall_w'))}</th><th>${esc(t('hall_avg'))}</th></tr></thead><tbody>${rows.map((r,k)=>`<tr><td>${av(r.n,k)}${esc(r.n)}</td><td>${r.g}</td><td class="${k===0&&r.w?'w1':''}"><b>${r.w}</b></td><td>${Math.round(r.s/r.g)}</td></tr>`).join('')}</tbody>`:'';
 }
+let hallAll=false;
+$('games').onclick=e=>{if(e.target.closest('#gamesmore')){hallAll=!hallAll;renderHall()}};
 $('hallclr').onclick=()=>{$('hallask').hidden=false};
 $('hallno').onclick=()=>{$('hallask').hidden=true};
 $('hallyes').onclick=()=>{saveHall([]);$('hallask').hidden=true;renderHall()};
@@ -643,7 +659,7 @@ function renderPlay(){
   const A=act(),R=maxR(),r=S.rounds.length+1,done=S.rounds.length>=R,tot=totals();
   const best=Math.max(...A.map(i=>tot[i])),final=done&&(S.ended||A.length<3);
   if(!S.gid)S.gid=Date.now()+'-'+Math.random().toString(36).slice(2,7);
-  {const H=loadHall(),has=H.some(g=>g.id===S.gid);if(final&&!has){setTimeout(party,300);H.push({id:S.gid,d:Date.now(),p:S.players.map((n,i)=>({n,t:tot[i],w:A.includes(i)&&tot[i]===best}))});saveHall(H)}else if(!final&&has)saveHall(H.filter(g=>g.id!==S.gid))}
+  {const H=loadHall(),has=H.some(g=>g.id===S.gid);if(final&&!has){setTimeout(party,300);H.push({id:S.gid,d:Date.now(),r:S.rounds.length,v:S.ver,p:S.players.map((n,i)=>({n,t:tot[i],w:A.includes(i)&&tot[i]===best,o:isOut(i)?1:0}))});saveHall(H)}else if(!final&&has)saveHall(H.filter(g=>g.id!==S.gid))}
   $('hall').hidden=true;playing=!final;wake(playing);
   $('rnd').textContent=final?t('over'):done?t('cardsout'):t('roundof',{r,R});
   $('prog').hidden=false;$('prog').firstElementChild.style.width=Math.min(100,S.rounds.length/Math.max(R,1)*100)+'%';
