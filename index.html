@@ -540,7 +540,7 @@ let S=load()||{},bump=false;
 // Je Partie eine neue Kombination. Eingaben, Reload und Sprachwechsel würfeln nicht neu.
 if(!Number.isSafeInteger(S.lineSeed))S.lineSeed=Math.floor(Math.random()*2147483647);
 if(!Number.isSafeInteger(S.lineGame))S.lineGame=0;
-const roundLines=new Set(['missing','toomany','cloudpick','ne_w','solo','sweep','hits','nohit','streak','streak4','streak5','tie','tb_lose','dec_q']);
+const roundLines=new Set(['bombRound','cloudSave','zeroMiss','soloZero','missing','toomany','cloudpick','ne_w','solo','sweep','hits','nohit','streak','streak4','streak5','tie','tb_lose','dec_q']);
 function gameLine(lang,key){
   const pool=window.WS_LINES?.[lang]?.[key];
   if(!pool?.length)return;
@@ -1032,9 +1032,26 @@ $('bomb').onclick=()=>{S.bomb=!S.bomb;save();renderPlay()};
 $('cloud').onclick=()=>{S.cloudOn=!S.cloudOn;if(!S.cloudOn){S.cw=-1;S.cd=0}save();renderPlay()};
 $('cwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cw=+b.dataset.w;if(S.bids[S.cw]<1&&S.cd===-1)S.cd=0;save();renderPlay()};
 $('cdir').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.cd=+b.dataset.d;save();renderPlay()};
+// Nur Gen Z kommentiert Sonderfälle. Bei Serien bleibt der Serienhinweis vorrangig.
+function roundComment(rd,active,hits){
+  if(hasK('cloudSave')){
+    if(rd.c&&hits.includes(rd.c.w))return t('cloudSave',{name:S.players[rd.c.w]});
+    if(hits.length===active.length)return t('sweep');
+    if(rd.x)return t('bombRound');
+    const misses=active.filter(i=>eff(rd.b,rd.c,i)===0&&rd.t[i]>=2);
+    if(misses.length===1){
+      const i=misses[0];
+      return t('zeroMiss',{name:S.players[i],n:rd.t[i]});
+    }
+    if(hits.length===1&&rd.t[hits[0]]===0)return t('soloZero',{names:S.players[hits[0]]});
+  }
+  if(!hits.length)return t('nohit');
+  const key=hasK('sweep')&&hits.length===active.length?'sweep':hasK('solo')&&hits.length===1?'solo':'hits';
+  return t(key,{names:hits.map(i=>S.players[i]).join(', ')});
+}
 $('save').onclick=()=>{const A=act();S.rounds.push({b:S.players.map((_,i)=>A.includes(i)?S.bids[i]:null),t:S.players.map((_,i)=>A.includes(i)?S.tricks[i]:null),x:!!(S.sp.bomb&&S.bomb),c:curCloud()});resetRound();save();bump=true;renderPlay();
   {const rd=S.rounds.at(-1),hs=A.filter(i=>hit(rd,i)),sks=hs.map(i=>[i,streakAt(i,S.rounds.length)]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]);
-   toast(sks.length?stk(S.players[sks[0][0]],sks[0][1]):hs.length?t(hasK('sweep')&&hs.length===A.length?'sweep':hasK('solo')&&hs.length===1?'solo':'hits',{names:hs.map(i=>S.players[i]).join(', ')}):t('nohit'))}
+   toast(sks.length?stk(S.players[sks[0][0]],sks[0][1]):roundComment(rd,A,hs))}
  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 $('decide').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tb){TB=tbRun(b.dataset.tb,lowsNow().lows);renderDecide();return}
