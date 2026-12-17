@@ -383,6 +383,98 @@ fewerr:'ลดหนึ่งรอบ',morer:'เพิ่มหนึ่งร
 f1:'ใบจดคะแนนที่แฟนเกมทำเอง ไม่เป็นทางการ และไม่ใช่สินค้าของ AMIGO Wizard เป็นเกมไพ่ของ Ken Fisher',
 f2:'ไม่ต้องมีบัญชี ไม่มีการติดตาม คะแนนเก็บไว้เฉพาะในเบราว์เซอร์ของเครื่องนี้',f3:'ข้อมูลทางกฎหมาย'}
 ,
-dez:{place_l:"Ort (optional)",place_ph:"Spot, z. B. bei Samy chillen",games_older:"Ältere Games anzeigen ({n})",games_loc:"Spot",games_t:"Last Games",party:"Nochmal eskalieren",wchat:"W’s in the chaaaat",tie:"Gleichstand ganz unten. Skill oder Glück?",tb_fair:"Skill",tb_luck:"Glück",tb_lose:"{name} wird geyeetet.",st_best:"Biggest W",st_worst:"Biggest L",hall_t:"Hall of Fame",hall_none:"Noch keine Games durch. Nach jedem Game landet's hier.",hall_conf:"Hall of Fame echt löschen? Kein Zurück.",share:"Siegerbild flexen",ne_w:"Die Ansagen gehen genau auf ({r}). {name} sagt zuletzt an und muss das fixen, sorry not sorry.",lang:"Sprache",sub:"Ansage getroffen: 20 + 10 pro Stich, no cap · Daneben: −10 pro Stich, L",setup:"Lobby bauen",newgame:"Next Game",whichver:"Welche Edition zockt ihr?",whichsp:"Welche Spezialkarten kommen rein?",spnote:"Nur Bombe und Wolke machen was mit den Punkten. Der Rest ändert, wie viele Karten und Runden ihr habt, lowkey wichtig.",all:"Alle rein",none:"Keine",nplayers:"Wie viele zocken mit?",start:"Let's go",counts:"zählt für die Punkte",player:"Player {n}",over:"Game Over",cardsout:"Karten sind alle, sheesh",out:"raus, L",wins:"{names} ist der GOAT",winsw:"{p} Punkte nach {r} Runden, absolute Aura",dec_q:"Wird der Letzte gekickt oder GG?",dec_o:"{name} yeeten ({p} Punkte)",endgame:"GG, beenden",et1:"Runde 1: jeder 1 Karte",etn:"Runde {r}: jeder {r} Karten",bomb_t:"Bombe gedroppt",cloud_t:"Wolke gespielt",missing:"Da fehlen noch {t}, Bro.",pick:"Sprache wählen, Bro",toomany:"{t} zu viel, wer ist am Cheaten?",cloudpick:"Wolke: noch Player und Richtung wählen.",saveround:"Lock in",norounds:"Bro, noch nicht gespielt. Du musst erst starten.",undo:"Fix 🐛",confirm:"Echt alles löschen? Kein Zurück.",yesnew:"Ja, neu starten",cancel:"Doch nicht",chart_t:"Vibe-Check",hits:"{names} lagen richtig, W",streak:"{name} is cooking: {n} Treffer in Folge",streak4:"{name} ist on fire: {n} Treffer in Folge",streak5:"{name} hat Main-Character-Energy: {n} Treffer in Folge",nohit:"Keiner lag richtig, kollektives L",stats_t:"Stats",f2:"Kein Account, kein Tracking. Euer Spielstand bleibt auf diesem Handy, safe."},
-enz:{party:"Run it back",tie:"Tie at the bottom. Skill or luck?",tb_fair:"Skill",tb_luck:"Luck",tb_lose:"{name} gets yeeted.",hall_t:"Hall of Fame",hall_none:"No finished games yet. Every game lands here.",hall_conf:"Delete the Hall of Fame? No take-backs.",share:"Flex the winner pic",ne_w:"Bids add up to exactly {r}. {name} bids last and has to fix it, sorry not sorry.",lang:"Language",pick:"Pick your language, bestie",sub:"Called it: 20 + 10 per trick, no cap · Missed: −10 per trick, L",setup:"Lobby setup",newgame:"New game, who dis",whichver:"Which edition are we playing?",whichsp:"Which special cards are in?",all:"All in",none:"None",nplayers:"How many players?",start:"Let's gooo",counts:"counts for points, fr",player:"Player {n}",over:"GG, game over",cardsout:"Out of cards, sheesh",out:"out, L",wins:"{names} is the GOAT",winsw:"{p} points after {r} rounds, main character energy",dec_q:"Does last place get yeeted, or are we done?",dec_o:"Yeet {name} ({p} points)",endgame:"GG, end it",bomb_t:"Bomb dropped",missing:"{t} still missing, fr",toomany:"{t} too many, someone’s capping",saveround:"Lock it in",norounds:"Nothing played yet.",undo:"Oops, undo",confirm:"Delete everything? No take-backs.",yesnew:"Yes, run it back",cancel:"Nah",chart_t:"Vibe check",hits:"{names} called it, W",streak:"{name} is cooking: {n} in a row",streak4:"{name} is on fire: {n} in a row",streak5:"{name} has main character energy: {n} in a row",nohit:"Nobody called it, collective L",stats_t:"Stats",st_worst:"Weakest round",st_best:"Biggest W",f2:"No account, no tracking. Your scores stay on this device, it’s giving privacy."}
+dez:{place_l:"Ort (optional)",place_ph:"Spot, z. B. bei Samy",games_older:"Ältere Games anzeigen ({n})",games_loc:"Spot",games_t:"Letzte Games",tb_fair:"Skill",tb_luck:"Glück",st_best:"Biggest W",st_worst:"Biggest L",hall_t:"Hall of Fame",hall_none:"Noch keine Games durch. Hier landen eure Ergebnisse.",hall_conf:"Hall of Fame löschen? Kein Zurück.",lang:"Sprache",sub:"Treffer: 20 + 10 pro Stich · Daneben: −10 pro Stich Abweichung",spnote:"Bombe und Wolke beeinflussen die Punkte direkt. Die Auswahl bestimmt auch die Karten- und Rundenzahl.",all:"Alle rein",none:"Keine",counts:"zählt für die Punkte",player:"Player {n}",out:"raus",et1:"Runde 1: je 1 Karte",etn:"Runde {r}: je {r} Karten",pick:"Sprache wählen",norounds:"Noch keine Runde gespielt.",undo:"Rückgängig",confirm:"Aktuelles Game verwerfen und neu starten?",yesnew:"Ja, neu starten",cancel:"Doch nicht",stats_t:"Stats",f2:"Kein Account, kein Tracking. Spielstand nur in diesem Browser."},
+enz:{tb_fair:"Skill",tb_luck:"Luck",hall_t:"Hall of Fame",hall_none:"No finished games yet. Your results go here.",hall_conf:"Delete the Hall of Fame? No take-backs.",lang:"Language",pick:"Pick a language",sub:"Called it: 20 + 10 per trick · Missed: −10 per trick off",all:"All in",none:"None",counts:"affects scoring",player:"Player {n}",out:"out",norounds:"No rounds played yet.",undo:"Undo",confirm:"Discard this game and start over?",yesnew:"Yes, start over",cancel:"Nah",stats_t:"Stats",st_worst:"Biggest L",st_best:"Biggest W",f2:"No account, no tracking. Scores stay in this browser."}
+};
+
+// Ein Pool pro Spielsituation. Platzhalter müssen in jeder Variante erhalten bleiben.
+window.WS_LINES={
+dez:{
+  newgame:["Neues Game", "Nächste Lobby", "Neues Game starten", "Neues Game, neue Lore"],
+  setup:["Lobby bauen", "Lobby-Check", "Squad sammeln"],
+  whichver:["Welche Edition zockt ihr?", "Welche Edition wird’s, Chat?", "Edition für heute?"],
+  whichsp:["Welche Specials sind dabei?", "Welche Karten dürfen Chaos machen?", "Specials für die Lobby?"],
+  nplayers:["Wie groß ist die Crew?", "Wie viele zocken mit?", "Wie voll ist die Lobby?"],
+  start:["Ab ins Game", "Let’s go", "Rein da", "Game starten", "Lock in", "Los geht’s, Chat"],
+  bomb_t:["Bombe gedroppt", "Bombe gespielt", "Bombe am Start"],
+  cloud_t:["Wolke am Start", "Wolke gespielt", "Wolke gedroppt"],
+  missing:["Chat, da fehlt was. Noch {t}.", "Noch {t} offen. Wer hat die gebunkert?", "Vibe-Check: Noch {t} offen.", "Noch {t} gesucht. Hinweise an die Gruppe.", "Da ist noch Luft für {t}."],
+  toomany:["{t} zu viel. Mathe macht gerade Pause.", "{t} zu viel. Wer hat gedoppelt?", "{t} zu viel. Copy-Paste?", "{t} zu viel. Kurz die Lore prüfen.", "{t} zu viel. Zaubern zählt hier nicht."],
+  ne_w:["Zu perfekt, Chat. Genau {r}. {name}, ändere die letzte Ansage.", "Plot Twist: Genau {r} geht nicht. {name}, bitte neu ansagen.", "Glatt {r}? Nice try. {name}, letzte Ansage ändern."],
+  cloudpick:["Wolke braucht noch Player und Richtung.", "Wolke im Standby. Wer und welche Richtung?", "Wolke offen. Player und Richtung wählen."],
+  saveround:["Runde festhalten", "Runde sichern", "Runde fix machen", "Runde speichern"],
+  hits:["{names} – Ansage sitzt.", "Punktlandung für {names}.", "{names} – einfach gecallt.", "Exakt wie angekündigt. {names} 😮‍💨", "{names} – Screenshot als Beweis.", "{names} – Glaskugel funktioniert."],
+  solo:["{names} allein im richtigen Film.", "Nur {names} hat die Folge schon gesehen.", "Eine Ansage sitzt. Props an {names}.", "{names} gegen den Rest der Lobby. Easy.", "Nur {names} hat WLAN zur Zukunft.", "{names} mit dem einzigen Treffer. Clutch."],
+  sweep:["Alle richtig. Wer hat das Skript geleakt?", "Alle getroffen. Gruppenarbeit mit Ergebnis.", "Die ganze Lobby richtig. Verdächtig.", "Alle richtig. Kurz so tun, als wär’s normal.", "Perfekte Runde. Alle im selben Film.", "Alle richtig. Screenshot, sonst glaubt’s keiner."],
+  nohit:["Niemand richtig. Kollektives L.", "Null Treffer. Aber die Vibes stimmen.", "Alle daneben. Immerhin als Team.", "Kein Treffer. Glaskugel im Flugmodus.", "Alle falsch. Das bleibt im Gruppenchat.", "Null Treffer. Diese Runde ist Fanfiction.", "Alle daneben. War eh nur Warm-up.", "Kein Treffer. Kurz den Router neu starten."],
+  streak:["{name} kocht. {n} Treffer in Folge.", "{name} im Flow. {n} am Stück.", "{name} liest Gedanken. {n} in Folge.", "{name} mit dem Hattrick. {n} Treffer am Stück."],
+  streak4:["{name} hat die Patchnotes. {n} am Stück.", "{name} im Tunnel. {n} in Folge.", "{name} mit Spoileralarm. {n} am Stück.", "{name} farmt Aura. {n} Treffer in Folge."],
+  streak5:["{name} sieht die Zukunft. {n} in Folge.", "{name} braucht einen Nerf. {n} am Stück.", "{name} im Bossfight. {n} in Folge.", "{name} spielt mit Walkthrough. {n} am Stück.", "{name} hat den Quellcode. {n} in Folge.", "{name} im Godmode. {n} am Stück."],
+  chart_t:["Vibe-Check", "Der Plot bisher", "Aura-Kurve", "Die Lore in Zahlen"],
+  over:["GG, Game Over", "Game durch", "Das war’s, Chat"],
+  cardsout:["Deck leer. GG.", "Keine Karten mehr. Rip.", "Deck durchgespielt."],
+  dec_q:["Letzten Platz kicken oder GG?", "Kick für den letzten Platz oder Feierabend?", "Geht’s ohne den letzten Platz weiter oder ist hier Schluss?"],
+  tie:["Gleichstand ganz unten. Skill oder Glück?", "Geteiltes L. Skill oder Glück entscheidet?", "Unten steht’s unentschieden. Skill oder RNG?"],
+  tb_lose:["{name} zieht das L.", "{name} verliert den Tiebreak. F im Chat.", "Tiebreak vorbei. L für {name}."],
+  dec_o:["{name} kicken ({p} Punkte)", "{name} raus ({p} Punkte)", "Kick für {name} ({p} Punkte)"],
+  endgame:["GG, beenden", "Game beenden", "Schluss für heute"],
+  wins:["Der W geht an {names}", "Ganz oben: {names}", "Sieg für {names}", "W für {names}", "Krone für {names}", "Platz 1: {names}"],
+  winsw:["{p} Punkte in {r} Runden", "{r} Runden, {p} Punkte. GG.", "{p} Punkte nach {r} Runden. Stabil."],
+  wchat:["Ws in den Chat!", "Das kommt ins Best-of.", "Chat, clippt das!", "Einmal Aura zum Mitnehmen.", "Kann man so machen.", "Der Gruppenchat wird brennen.", "Direkt in den Jahresrückblick.", "Der Flex ist genehmigt.", "Bitte einmal in Zeitlupe.", "Das ist jetzt Lore."],
+  party:["Nochmal eskalieren", "Feier nochmal", "Replay der Feier", "Party nochmal"],
+  share:["Siegerbild teilen", "Sieg teilen", "Siegerbild flexen"],
+},
+enz:{
+  newgame:["Fresh lobby", "New game", "New game, new lore", "Next game"],
+  setup:["Lobby setup", "Lobby check", "Squad up"],
+  whichver:["Which edition are we playing?", "Pick an edition, chat", "Tonight’s edition?"],
+  whichsp:["Which specials made the cut?", "Which cards get to cause chaos?", "Specials for this lobby?"],
+  nplayers:["Squad size?", "How many are playing?", "How big is the lobby?"],
+  start:["Start game", "Let’s gooo", "Deal me in", "Game on", "Lock in", "Let’s run it"],
+  bomb_t:["Bomb dropped", "Bomb played", "Bomb in play"],
+  cloud_t:["Cloud in play", "Cloud played", "Cloud dropped"],
+  missing:["Still missing {t}, chat.", "Anyone seen {t}? Still missing.", "Missing: {t}. Check the group chat.", "Still need {t}. Who’s holding out?", "Quick check. Short by {t}."],
+  toomany:["{t} too many. The math isn’t mathing.", "{t} too many. Who hit copy-paste?", "{t} too many. Check the replay.", "{t} too many. Bonus loot doesn’t count.", "{t} too many. Someone spawned extras."],
+  ne_w:["Too clean, chat. Exactly {r}. {name}, change the last bid.", "Plot twist: Exactly {r} is banned. {name}, bid again.", "Exactly {r}? Nice try. {name}, change the last bid."],
+  cloudpick:["Cloud needs a player and direction.", "Cloud on standby. Who and which way?", "Cloud pending. Pick a player and direction."],
+  saveround:["Lock in round", "Save round", "Round done? Save", "Bank this round"],
+  hits:["{names} called it.", "Right on the money: {names}.", "{names} nailed the bid.", "{names} saw the script.", "{names} brought receipts.", "{names} read the lobby."],
+  solo:["Only {names} got the memo.", "{names} watched the episode early.", "One correct bid. Take a bow, {names}.", "{names} vs. the lobby. Clutch.", "Only {names} got the spoilers.", "Solo carry by {names}."],
+  sweep:["Everyone called it. Who leaked the script?", "Full lobby win. Group project delivered.", "Everyone nailed it. Kinda sus.", "All correct. Act normal.", "Perfect round. One shared brain cell, maxed out.", "All correct. Screenshot or it didn’t happen."],
+  nohit:["Nobody called it. Collective L.", "Zero hits. Vibes intact.", "Everyone missed. Teamwork, technically.", "No hits. Crystal ball on airplane mode.", "All wrong. This stays in the group chat.", "Zero hits. That round was fan fiction.", "Nobody got it. Warm-up round, obviously.", "Zero hits. Have we tried turning it off and on?"],
+  streak:["{name} is cooking. {n} in a row.", "{name} locked in. {n} straight.", "{name} reads minds. {n} in a row.", "Hat trick for {name}. {n} straight."],
+  streak4:["{name} read the patch notes. {n} straight.", "{name} in the zone. {n} in a row.", "Spoiler alert: {name} has {n} straight.", "{name} is aura farming. {n} in a row."],
+  streak5:["{name} can see the future. {n} straight.", "Nerf {name} already. {n} in a row.", "{name} unlocked boss mode. {n} straight.", "{name} found the walkthrough. {n} straight.", "{name} has the source code. {n} in a row.", "{name} in god mode. {n} straight."],
+  chart_t:["Vibe check", "The plot so far", "Aura graph", "The lore in numbers"],
+  over:["GG, game over", "That’s a wrap", "Game over, chat"],
+  cardsout:["Deck empty. GG.", "Out of cards. RIP.", "Deck cleared."],
+  dec_q:["Kick last place or call it GG?", "Last place out or game over?", "Keep playing without last place or end it here?"],
+  tie:["Tied for last. Skill or luck?", "Shared L. Skill or luck to settle it?", "Bottom of the board is tied. Skill or RNG?"],
+  tb_lose:["{name} takes the L.", "{name} lost the tiebreak. F in chat.", "Tiebreak over. L for {name}."],
+  dec_o:["Kick {name} ({p} points)", "{name} out ({p} points)", "Drop {name} ({p} points)"],
+  endgame:["GG, end game", "End game", "Call it here"],
+  wins:["The W goes to {names}", "On top: {names}", "Victory for {names}", "Big W for {names}", "Crown secured by {names}", "First place: {names}"],
+  winsw:["{p} points in {r} rounds", "{r} rounds, {p} points. GG.", "{p} points after {r} rounds. Clean."],
+  wchat:["Ws in the chat!", "Straight to the highlight reel.", "Chat, clip that!", "Aura secured.", "Casual flex.", "The group chat needs to see this.", "That’s going in the edit.", "Flex approved.", "Replay worthy.", "Canon event unlocked."],
+  party:["Run it back", "Replay the party", "Celebrate again", "Party replay"],
+  share:["Share the win", "Share the winner pic", "Flex the win"],
+},
+};
+// Auch ältere, noch gecachte Seiten erhalten immer eine passende Textfassung.
+for(const [lang,pools] of Object.entries(window.WS_LINES)){
+  for(const [key,lines] of Object.entries(pools))window.WS_I18N[lang][key]=lines[0];
+}
+window.WS_PARTY={
+  dez:{
+    chips:['Chat, clippt das','Aura +1000','Stabil gespielt','Was ein Film','Eiskalt','GG, gönn ich','Glaskugel OP','Rein da','Stich für Stich','Der Plot!','Bodenlos gut','Gönnung','Wild gecallt','Komplett im Film','Ansage sitzt','Einfach durchgezogen','Das war Absicht','Lobby bebt','Keine Fragen','Maximal stabil','Kurz rasiert','Pures Kino','Aus Versehen Pro','Wer hat gefilmt?','Einfach stabil','Starker Flex','Läuft bei euch','Runde Sache'],
+    win:['mit dem W','im Rampenlicht','auf dem Thron','im Endgame','mit dem Flex'],
+    low:['im Trainingsarc','plant das Comeback','lädt noch','im nächsten Patch'],
+    flash:['📸 Beweisfoto','📸 Für die Gruppe','📸 In 4K erwischt','📸 Neues Profilbild']
+  },
+  enz:{
+    chips:['Clip that','Aura +1000','Locked in','Absolute cinema','Ice cold','GG, well played','Crystal ball OP','Let’s gooo','Trick by trick','Plot twist','Built different','We take those','Wild call','Main character','Called it','No crumbs','Totally planned','Lobby shook','No notes','GG, chat','Too clean','Big brain','Accidental pro','Who recorded that?','That’s lore','Casual flex','Say less','Peak gameplay'],
+    win:['with the W','in the spotlight','on the throne','in endgame mode','with the flex'],
+    low:['in training','loading a comeback','still buffering','next patch, trust'],
+    flash:['📸 Receipts','📸 For the group chat','📸 Caught in 4K','📸 New profile pic']
+  }
 };
