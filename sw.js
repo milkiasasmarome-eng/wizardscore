@@ -2,9 +2,15 @@
    Einträge liegen nicht hier, sondern im Browser-Speicher der Seite.
    Bei jeder neuen Version VERSION erhöhen, dann räumt der Browser den alten Speicher auf. */
 'use strict';
-const VERSION = 'v38';
+const VERSION = 'v39';
 const CACHE = 'wizardscore-' + VERSION;
 const DATEIEN = [
+  './stickers/wizard.webp',
+  './stickers/wizard-sieg.webp',
+  './stickers/gestaltenwandler.webp',
+  './stickers/drache.webp',
+  './stickers/fee-mit-drache.webp',
+  './stickers/wolke.webp',
   './',
   './index.html',
   './i18n.js',
