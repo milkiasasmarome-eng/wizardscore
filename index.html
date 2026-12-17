@@ -215,6 +215,10 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 .ask.same .tools.sm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .ask.same .tools.sm .btn{font-size:14px;padding:8px 10px;min-height:44px}
 .alias{margin-top:12px;font-size:14px}
+.merge{margin-top:12px;background:var(--soft);border-radius:14px;padding:12px;display:grid;gap:8px}
+.merge label{display:grid;gap:4px}
+.merge select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.merge .tools.sm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .alias summary{cursor:pointer;color:var(--mute);min-height:36px;display:flex;align-items:center}
 .alias ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .alias li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:6px 6px 6px 12px}
@@ -538,9 +542,14 @@ function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return
 function simName(a,b){const x=nrmName(a),y=nrmName(b);if(!x||!y)return false;if(x===y)return true;const d=lev(x,y),l=Math.min(x.length,y.length);return (l>=4&&d<=1)||(l>=8&&d<=2)}
 function hxAliasIn(o){if(o.alias&&typeof o.alias==='object'){const A=getA();for(const [k,v] of Object.entries(o.alias)){if(typeof k==='string'&&typeof v==='string'&&!A[k.toLowerCase()]&&k.toLowerCase()!==v.toLowerCase())A[k.toLowerCase().slice(0,30)]=v.slice(0,30)}setA(A)}if(Array.isArray(o.notsame))setN([...getN(),...o.notsame.filter(x=>typeof x==='string').map(x=>x.slice(0,62))])}
 $('samebox').onclick=e=>{const b=e.target.closest('[data-same]');if(!b)return;const k=b.dataset.same;
-  if(k==='keep'){const from=b.dataset.a,to=b.dataset.b,A=getA();A[from.toLowerCase()]=to;for(const x in A)if(A[x].toLowerCase()===from.toLowerCase())A[x]=to;delete A[to.toLowerCase()];setA(A);toast(t('same_done',{a:from,b:to}))}
+  if(k==='keep')mergeNames(b.dataset.a,b.dataset.b)
   else if(k==='no')setN([...getN(),b.dataset.k]);else sameLater.add(b.dataset.k);renderHall()};
-$('aliasbox').onclick=e=>{const b=e.target.closest('[data-unalias]');if(!b)return;const A=getA();delete A[b.dataset.unalias];setA(A);renderHall()};
+let mergeOpen=false;
+function mergeNames(from,to){const A=getA();A[from.toLowerCase()]=to;for(const x in A)if(A[x].toLowerCase()===from.toLowerCase())A[x]=to;delete A[to.toLowerCase()];setA(A);toast(t('same_done',{a:from,b:to}))}
+$('aliasbox').onclick=e=>{const b=e.target.closest('[data-unalias]');if(b){const A=getA();delete A[b.dataset.unalias];setA(A);renderHall();return}
+  if(e.target.closest('#mgOpen')){mergeOpen=true;renderHall();try{$('mgA').focus()}catch(x){}return}
+  if(e.target.closest('#mgX')){mergeOpen=false;renderHall();return}
+  if(e.target.closest('#mgGo')){const a=$('mgA').value,c=$('mgB').value;if(!a||!c||a.toLowerCase()===c.toLowerCase()){toast(t('merge_same'));return}mergeNames(a,c);mergeOpen=false;renderHall()}};
 function renderHall(){
   const H=loadHall(),m=new Map();
   H.forEach(g=>g.p.forEach(x=>{const cn=canon(x.n),k=cn.toLowerCase();const r=m.get(k)||{n:cn,g:0,w:0,s:0,l:0};r.g++;r.s+=x.t;if(x.w)r.w++;if(g.d>r.l)r.l=g.d;m.set(k,r)}));
@@ -548,7 +557,9 @@ function renderHall(){
   rows.sort((A,B)=>hs.k==='n'?hs.d*A.n.localeCompare(B.n,document.documentElement.lang||'de',{sensitivity:'base'}):hs.d*(A[hs.k]-B[hs.k])||(B.a-A.a));
   {const names=[...m.values()].map(r=>r.n),ns=new Set(getN()),cand=[];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){const a=names[i],b=names[j],key=[a.toLowerCase(),b.toLowerCase()].sort().join('|');if(!ns.has(key)&&!sameLater.has(key)&&simName(a,b))cand.push([a,b,key])}
    const sb=$('samebox');if(cand.length){const [a,b,key]=cand[0];sb.innerHTML=`<p><b>${esc(t('same_q'))}</b>${cand.length>1?` <small class="m">(1/${cand.length})</small>`:''}</p><p>${esc(t('same_t',{a,b}))}</p><div class="tools sm"><button class="btn" data-same="keep" data-a="${esc(b)}" data-b="${esc(a)}">${esc(t('same_keep',{n:a}))}</button><button class="btn" data-same="keep" data-a="${esc(a)}" data-b="${esc(b)}">${esc(t('same_keep',{n:b}))}</button><button class="ghost" data-same="no" data-k="${esc(key)}">${esc(t('same_no'))}</button><button class="ghost" data-same="later" data-k="${esc(key)}">${esc(t('same_later'))}</button></div>`;sb.hidden=false}else{sb.hidden=true;sb.innerHTML=''}}
-  {const A=getA(),ks=Object.keys(A);$('aliasbox').innerHTML=ks.length?`<details class="alias"><summary>${esc(t('alias_t'))} (${ks.length})</summary><ul>${ks.map(k=>`<li><span>${esc(k)} → <b>${esc(canon(k))}</b></span><button class="ghost" data-unalias="${esc(k)}" aria-label="${esc(t('alias_undo'))}: ${esc(k)}">${esc(t('alias_undo'))}</button></li>`).join('')}</ul></details>`:''}
+  {const A=getA(),ks=Object.keys(A),nm=[...m.values()].map(r=>r.n).sort((x,y)=>x.localeCompare(y,document.documentElement.lang||'de',{sensitivity:'base'})),opt=sel=>nm.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('');
+   $('aliasbox').innerHTML=(nm.length>1?(mergeOpen?`<div class="merge"><label><span class="lbl">${esc(t('merge_a'))}</span><select id="mgA">${opt(nm[0])}</select></label><label><span class="lbl">${esc(t('merge_b'))}</span><select id="mgB">${opt(nm[1])}</select></label><div class="tools sm"><button class="btn" id="mgGo">${esc(t('merge_go'))}</button><button class="ghost" id="mgX">${esc(t('cancel'))}</button></div></div>`:`<button class="ghost" id="mgOpen" style="width:100%;margin-top:12px">${esc(t('merge_btn'))}</button>`):'')
+     +(ks.length?`<details class="alias"><summary>${esc(t('alias_t'))} (${ks.length})</summary><ul>${ks.map(k=>`<li><span>${esc(k)} → <b>${esc(canon(k))}</b></span><button class="ghost" data-unalias="${esc(k)}" aria-label="${esc(t('alias_undo'))}: ${esc(k)}">${esc(t('alias_undo'))}</button></li>`).join('')}</ul></details>`:'')}
   $('hall').hidden=false;$('hxexp').disabled=!H.length;$('hallnone').hidden=!!rows.length;$('hallclr').parentElement.hidden=!rows.length;
   const G=[...H].sort((a,b)=>b.d-a.d),show=hallAll?G:G.slice(0,10),loc=document.documentElement.lang||'de';
   const fdt=(d,o)=>{try{return new Date(d).toLocaleString(loc,o)}catch(e){return ''}};
