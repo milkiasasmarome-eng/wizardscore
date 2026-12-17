@@ -210,6 +210,15 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 .nm.place{margin:-6px 0 16px}
 .nm.place input,.games .gp input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;min-height:38px;outline:none}
 #gamesmore{margin-top:10px;width:100%}
+.ask.same{margin-top:10px}
+.ask.same p{margin:0 0 6px}
+.ask.same .tools.sm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ask.same .tools.sm .btn{font-size:14px;padding:8px 10px;min-height:44px}
+.alias{margin-top:12px;font-size:14px}
+.alias summary{cursor:pointer;color:var(--mute);min-height:36px;display:flex;align-items:center}
+.alias ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.alias li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:6px 6px 6px 12px}
+.alias li .ghost{min-height:36px;padding:0 12px;font-size:13px}
 .hxt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .games .hxs{width:100%;margin-top:8px}
 .hxask{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;max-width:520px;margin-inline:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
@@ -218,9 +227,11 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 </style>
 <section id="hall" class="panel" hidden>
   <h2 style="font-size:24px" data-i="hall_t"></h2>
+  <div class="ask same" id="samebox" hidden></div>
   <div class="chips hsort" id="hsort"></div>
   <div class="scroll" style="margin-top:8px"><table id="halltab"></table></div>
   <p id="hallnone" class="lbl" style="margin:6px 0 0" data-i="hall_none"></p>
+  <div id="aliasbox"></div>
   <div id="games"></div>
   <div class="tools hxt"><button class="ghost" id="hxexp" data-i="hx_exp"></button><button class="ghost" id="hximp" data-i="hx_imp"></button><input type="file" id="hxfile" accept="application/json,.json,text/plain" hidden></div>
   <p class="lbl" data-i="hx_info" style="margin:6px 0 0"></p>
@@ -516,15 +527,32 @@ function resetRound(){S.bids=S.players.map(()=>0);S.tricks=S.players.map(()=>0);
 const HK='wizard-score-hall';
 function loadHall(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return []}}
 function saveHall(h){for(let k=0;k<20;k++){try{localStorage.setItem(HK,JSON.stringify(h));return}catch(e){if(h.length<20)return;h=h.slice(Math.ceil(h.length*.1))}}}
+const AK='wizard-score-alias',NK='wizard-score-notsame',sameLater=new Set();
+function getA(){try{const o=JSON.parse(localStorage.getItem(AK));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}}
+function setA(o){try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}}
+function getN(){try{const a=JSON.parse(localStorage.getItem(NK));return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch(e){return []}}
+function setN(a){try{localStorage.setItem(NK,JSON.stringify([...new Set(a)]))}catch(e){}}
+function canon(n){const A=getA();let c=String(n||'').trim();for(let i=0;i<6&&A[c.toLowerCase()];i++)c=A[c.toLowerCase()];return c}
+const nrmName=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/ph/g,'f').replace(/ck/g,'k').replace(/c(?=[aouk])/g,'k').replace(/qu/g,'kw').replace(/y/g,'i').replace(/ie/g,'i').replace(/[\s.\-_'’]/g,'').replace(/(.)\1+/g,'$1');
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+function simName(a,b){const x=nrmName(a),y=nrmName(b);if(!x||!y)return false;if(x===y)return true;const d=lev(x,y),l=Math.min(x.length,y.length);return (l>=4&&d<=1)||(l>=8&&d<=2)}
+function hxAliasIn(o){if(o.alias&&typeof o.alias==='object'){const A=getA();for(const [k,v] of Object.entries(o.alias)){if(typeof k==='string'&&typeof v==='string'&&!A[k.toLowerCase()]&&k.toLowerCase()!==v.toLowerCase())A[k.toLowerCase().slice(0,30)]=v.slice(0,30)}setA(A)}if(Array.isArray(o.notsame))setN([...getN(),...o.notsame.filter(x=>typeof x==='string').map(x=>x.slice(0,62))])}
+$('samebox').onclick=e=>{const b=e.target.closest('[data-same]');if(!b)return;const k=b.dataset.same;
+  if(k==='keep'){const from=b.dataset.a,to=b.dataset.b,A=getA();A[from.toLowerCase()]=to;for(const x in A)if(A[x].toLowerCase()===from.toLowerCase())A[x]=to;delete A[to.toLowerCase()];setA(A);toast(t('same_done',{a:from,b:to}))}
+  else if(k==='no')setN([...getN(),b.dataset.k]);else sameLater.add(b.dataset.k);renderHall()};
+$('aliasbox').onclick=e=>{const b=e.target.closest('[data-unalias]');if(!b)return;const A=getA();delete A[b.dataset.unalias];setA(A);renderHall()};
 function renderHall(){
   const H=loadHall(),m=new Map();
-  H.forEach(g=>g.p.forEach(x=>{const k=x.n.trim().toLowerCase();const r=m.get(k)||{n:x.n.trim(),g:0,w:0,s:0,l:0};r.g++;r.s+=x.t;if(x.w)r.w++;if(g.d>r.l)r.l=g.d;m.set(k,r)}));
+  H.forEach(g=>g.p.forEach(x=>{const cn=canon(x.n),k=cn.toLowerCase();const r=m.get(k)||{n:cn,g:0,w:0,s:0,l:0};r.g++;r.s+=x.t;if(x.w)r.w++;if(g.d>r.l)r.l=g.d;m.set(k,r)}));
   const hs=hsGet(),rows=[...m.values()].map(r=>({...r,a:r.s/r.g}));
   rows.sort((A,B)=>hs.k==='n'?hs.d*A.n.localeCompare(B.n,document.documentElement.lang||'de',{sensitivity:'base'}):hs.d*(A[hs.k]-B[hs.k])||(B.a-A.a));
+  {const names=[...m.values()].map(r=>r.n),ns=new Set(getN()),cand=[];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){const a=names[i],b=names[j],key=[a.toLowerCase(),b.toLowerCase()].sort().join('|');if(!ns.has(key)&&!sameLater.has(key)&&simName(a,b))cand.push([a,b,key])}
+   const sb=$('samebox');if(cand.length){const [a,b,key]=cand[0];sb.innerHTML=`<p><b>${esc(t('same_q'))}</b>${cand.length>1?` <small class="m">(1/${cand.length})</small>`:''}</p><p>${esc(t('same_t',{a,b}))}</p><div class="tools sm"><button class="btn" data-same="keep" data-a="${esc(b)}" data-b="${esc(a)}">${esc(t('same_keep',{n:a}))}</button><button class="btn" data-same="keep" data-a="${esc(a)}" data-b="${esc(b)}">${esc(t('same_keep',{n:b}))}</button><button class="ghost" data-same="no" data-k="${esc(key)}">${esc(t('same_no'))}</button><button class="ghost" data-same="later" data-k="${esc(key)}">${esc(t('same_later'))}</button></div>`;sb.hidden=false}else{sb.hidden=true;sb.innerHTML=''}}
+  {const A=getA(),ks=Object.keys(A);$('aliasbox').innerHTML=ks.length?`<details class="alias"><summary>${esc(t('alias_t'))} (${ks.length})</summary><ul>${ks.map(k=>`<li><span>${esc(k)} → <b>${esc(canon(k))}</b></span><button class="ghost" data-unalias="${esc(k)}" aria-label="${esc(t('alias_undo'))}: ${esc(k)}">${esc(t('alias_undo'))}</button></li>`).join('')}</ul></details>`:''}
   $('hall').hidden=false;$('hxexp').disabled=!H.length;$('hallnone').hidden=!!rows.length;$('hallclr').parentElement.hidden=!rows.length;
   const G=[...H].sort((a,b)=>b.d-a.d),show=hallAll?G:G.slice(0,10),loc=document.documentElement.lang||'de';
   const fdt=(d,o)=>{try{return new Date(d).toLocaleString(loc,o)}catch(e){return ''}};
-  $('games').innerHTML=G.length?`<h3 class="gh">${esc(t('games_t'))}</h3><div class="games">${show.map(g=>{const ps=[...g.p].sort((a,b)=>b.t-a.t),wn=ps.filter(x=>x.w);
+  $('games').innerHTML=G.length?`<h3 class="gh">${esc(t('games_t'))}</h3><div class="games">${show.map(g=>{const ps=[...g.p].map(x=>({...x,n:canon(x.n)})).sort((a,b)=>b.t-a.t),wn=ps.filter(x=>x.w);
     return `<details data-g="${esc(g.id)}"${openG===g.id?' open':''}><summary><span class="gd">${esc(fdt(g.d,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</span><span class="gl">${g.loc?'📍 '+esc(g.loc):''}</span><span class="gwn">${wn.length?CROWN+esc(wn.map(x=>x.n).join(' & '))+' <b>'+wn[0].t+'</b>':''}</span></summary>
       <div class="gb"><p class="gm">${esc(fdt(g.d,{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}${g.r?' · '+esc(t('games_r',{r:g.r})):''}${g.v&&VERS[g.v]?' · '+esc(vt(g.v)):''}</p>
       <ol class="gr">${ps.map((x,k)=>`<li class="${x.w?'gw':''}${x.o?' go':''}">${av(x.n,k)}<span>${esc(x.n)}${x.o?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol>
@@ -544,10 +572,10 @@ $('games').addEventListener('change',e=>{const i=e.target.closest('[data-gl]');i
 // ---- Export / Import der Spiele (jedes Spiel hat eine eindeutige id = S.gid)
 const b64e=x=>{const u=new TextEncoder().encode(x);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=x=>new TextDecoder().decode(Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
-const hxPack=G=>({app:'wizardscore',v:1,games:G.map(g=>({id:g.id,d:g.d,r:g.r,v:g.v,loc:g.loc||'',p:g.p}))});
+const hxPack=(G,all)=>({app:'wizardscore',v:1,games:G.map(g=>({id:g.id,d:g.d,r:g.r,v:g.v,loc:g.loc||'',p:g.p})),...(all?{alias:getA(),notsame:getN()}:{})});
 function hxClean(g){if(!g||typeof g.id!=='string'||!g.id||!Number.isFinite(+g.d)||!Array.isArray(g.p)||!g.p.length)return null;
   return{id:g.id.slice(0,60),d:+g.d,r:Number.isFinite(+g.r)&&+g.r>0?Math.round(+g.r):undefined,v:typeof g.v==='string'&&VERS[g.v]?g.v:undefined,loc:typeof g.loc==='string'?g.loc.trim().slice(0,40):'',p:g.p.slice(0,10).map(x=>({n:String((x&&x.n)||'?').trim().slice(0,30)||'?',t:Math.round(+(x&&x.t)||0),w:!!(x&&x.w),o:x&&x.o?1:0}))}}
-function hxParse(txt){try{const o=JSON.parse(txt);if(!o||o.app!=='wizardscore'||!Array.isArray(o.games))return null;const G=o.games.map(hxClean).filter(Boolean);return G.length?G:null}catch(e){return null}}
+function hxParse(txt){try{const o=JSON.parse(txt);if(!o||o.app!=='wizardscore'||!Array.isArray(o.games))return null;hxAliasIn(o);const G=o.games.map(hxClean).filter(Boolean);return G.length?G:null}catch(e){return null}}
 function hxMerge(G){const H=loadHall();let n=0,k=0;for(const g of G){const e=H.find(x=>x.id===g.id);if(e){k++;if(!e.loc&&g.loc)e.loc=g.loc}else{H.push(g);n++}}saveHall(H);return{n,k}}
 function hxDate(d){try{return new Date(d).toLocaleDateString(document.documentElement.lang||'de',{day:'2-digit',month:'2-digit',year:'2-digit'})}catch(e){return ''}}
 async function hxShareFile(txt,name){const f=new File([txt],name,{type:'application/json'});
@@ -557,7 +585,7 @@ async function hxShareGame(g){const url=location.origin+location.pathname+'#hx='
   const ps=[...g.p].sort((a,b)=>b.t-a.t),text='Wizard Score · '+hxDate(g.d)+(g.loc?' · '+g.loc:'')+'\n'+ps.map(x=>(x.w?'👑 ':'')+x.n+' '+x.t).join(' · ');
   try{if(navigator.share){await navigator.share({title:'Wizard Score',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+url);toast(t('hx_copied'))}catch(e){prompt('',url)}}
-$('hxexp').onclick=()=>{const H=loadHall();if(!H.length)return;const d=new Date(),p2=n=>String(n).padStart(2,'0');hxShareFile(JSON.stringify(hxPack(H)),`wizardscore-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.json`)};
+$('hxexp').onclick=()=>{const H=loadHall();if(!H.length)return;const d=new Date(),p2=n=>String(n).padStart(2,'0');hxShareFile(JSON.stringify(hxPack(H,true)),`wizardscore-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.json`)};
 $('hximp').onclick=()=>$('hxfile').click();
 $('hxfile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;let txt='';try{txt=await f.text()}catch(x){}const G=hxParse(txt);if(!G){toast(t('hx_bad'));return}const r=hxMerge(G);toast(t('hx_done',r));renderHall()};
 let hxPending=null;
