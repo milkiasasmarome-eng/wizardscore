@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Wizard Score</title>
 <meta name="description" content="Wizard Score: digitaler Punkteblock für das Kartenspiel Wizard in 14 Sprachen. Score sheet for the card game Wizard in 14 languages. Ohne Konto, die Daten bleiben auf dem Gerät.">
 <meta name="theme-color" content="#1b0f2e">
@@ -279,13 +279,14 @@ header .fan{position:absolute;inset-inline-end:-10px;top:-6px;width:clamp(110px,
 #games .gh{font-size:18px;margin:18px 0 8px}
 .games{display:grid;gap:8px}
 .games details{background:var(--soft);border-radius:14px}
-.games summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px;min-height:48px;cursor:pointer;list-style:none}
+.games summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;min-height:48px;cursor:pointer;list-style:none}
 .games summary::-webkit-details-marker{display:none}
 .games summary::after{content:'›';font-size:20px;color:var(--mute);transition:transform .15s;grid-column:4}
 .games details[open] summary::after{transform:rotate(90deg)}
 .games .gd{font-weight:700;font-variant-numeric:tabular-nums}
 .games .gl{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.games .gwn{color:var(--gold);font-weight:700;white-space:nowrap}
+.games .gwn{color:var(--gold);font-weight:700;white-space:nowrap;max-width:min(52vw,240px);overflow:hidden;text-overflow:ellipsis}
+html{overflow-x:clip}
 .games .cr{width:14px;height:12px;fill:var(--gold);vertical-align:-1px;margin-inline-end:4px}
 .games .gb{padding:0 12px 12px}
 .games .gm{font-size:13px;color:var(--mute);margin:0 0 8px}
@@ -725,6 +726,7 @@ function renderSetup(){
   syncKnown();optSum();showDup();instBanner();
 }
 // ---- Bekannte Spieler, doppelte Namen, Optionen
+const winNames=a=>a.length<=2?a.join(' & '):a.slice(0,2).join(' & ')+' +'+(a.length-2);
 const DEFN=new Set(Object.values(I).flatMap(o=>o.player?Array.from({length:10},(_,i)=>o.player.replace('{n}',i+1).toLowerCase()):[]));
 function knownNames(){const m=new Map();loadHall().forEach(g=>g.p.forEach(x=>{const n=canon(x.n),k=n.toLowerCase();if(!n||DEFN.has(k))return;const r=m.get(k);if(!r||g.d>r.d)m.set(k,{n,d:g.d})}));return [...m.values()].sort((a,b)=>b.d-a.d).map(x=>x.n)}
 const curNames=()=>Array.from({length:S.n},(_,i)=>{const e=$('nm'+i);return ((e?e.value:S.names[i])||'').trim()});
@@ -784,7 +786,7 @@ function renderHall(){
   H.forEach(g=>g.p.forEach(x=>{const cn=canon(x.n),k=cn.toLowerCase();const r=m.get(k)||{n:cn,g:0,w:0,s:0,l:0};r.g++;r.s+=x.t;if(x.w)r.w++;if(g.d>r.l)r.l=g.d;m.set(k,r)}));
   const hs=hsGet(),rows=[...m.values()].map(r=>({...r,a:r.s/r.g}));
   rows.sort((A,B)=>hs.k==='n'?hs.d*A.n.localeCompare(B.n,document.documentElement.lang||'de',{sensitivity:'base'}):hs.d*(A[hs.k]-B[hs.k])||(B.a-A.a));
-  {const names=[...m.values()].map(r=>r.n),ns=new Set(getN()),cand=[];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){const a=names[i],b=names[j],key=[a.toLowerCase(),b.toLowerCase()].sort().join('|');if(!ns.has(key)&&!sameLater.has(key)&&simName(a,b))cand.push([a,b,key])}
+  {const names=[...m.values()].map(r=>r.n),ns=new Set(getN()),cand=[];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){const a=names[i],b=names[j],key=[a.toLowerCase(),b.toLowerCase()].sort().join('|');if(!ns.has(key)&&!sameLater.has(key)&&!DEFN.has(a.toLowerCase())&&!DEFN.has(b.toLowerCase())&&simName(a,b))cand.push([a,b,key])}
    const sb=$('samebox');if(cand.length){const [a,b,key]=cand[0];sb.innerHTML=`<p><b>${esc(t('same_q'))}</b>${cand.length>1?` <small class="m">(1/${cand.length})</small>`:''}</p><p>${esc(t('same_t',{a,b}))}</p><div class="tools sm"><button class="btn" data-same="keep" data-a="${esc(b)}" data-b="${esc(a)}">${esc(t('same_keep',{n:a}))}</button><button class="btn" data-same="keep" data-a="${esc(a)}" data-b="${esc(b)}">${esc(t('same_keep',{n:b}))}</button><button class="ghost" data-same="no" data-k="${esc(key)}">${esc(t('same_no'))}</button><button class="ghost" data-same="later" data-k="${esc(key)}">${esc(t('same_later'))}</button></div>`;sb.hidden=false}else{sb.hidden=true;sb.innerHTML=''}}
   {const A=getA(),ks=Object.keys(A),nm=[...m.values()].map(r=>r.n).sort((x,y)=>x.localeCompare(y,document.documentElement.lang||'de',{sensitivity:'base'})),opt=sel=>nm.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('');
    $('aliasbox').innerHTML=(nm.length>1?(mergeOpen?`<div class="merge"><label><span class="lbl">${esc(t('merge_a'))}</span><select id="mgA">${opt(nm[0])}</select></label><label><span class="lbl">${esc(t('merge_b'))}</span><select id="mgB">${opt(nm[1])}</select></label><div class="tools sm"><button class="btn" id="mgGo">${esc(t('merge_go'))}</button><button class="ghost" id="mgX">${esc(t('cancel'))}</button></div></div>`:`<button class="ghost" id="mgOpen" style="width:100%;margin-top:12px">${esc(t('merge_btn'))}</button>`):'')
@@ -793,7 +795,7 @@ function renderHall(){
   const G=[...H].sort((a,b)=>b.d-a.d),show=hallAll?G:G.slice(0,10),loc=document.documentElement.lang||'de';
   const fdt=(d,o)=>{try{return new Date(d).toLocaleString(loc,o)}catch(e){return ''}};
   $('games').innerHTML=G.length?`<h3 class="gh">${esc(t('games_t'))}</h3><div class="games">${show.map(g=>{const ps=[...g.p].map(x=>({...x,n:canon(x.n)})).sort((a,b)=>b.t-a.t),wn=ps.filter(x=>x.w);
-    return `<details data-g="${esc(g.id)}"${openG===g.id?' open':''}><summary><span class="gd">${esc(fdt(g.d,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</span><span class="gl">${g.loc?'📍 '+esc(g.loc):''}</span><span class="gwn">${wn.length?CROWN+esc(wn.map(x=>x.n).join(' & '))+' <b>'+wn[0].t+'</b>':''}</span></summary>
+    return `<details data-g="${esc(g.id)}"${openG===g.id?' open':''}><summary><span class="gd">${esc(fdt(g.d,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</span><span class="gl">${g.loc?'📍 '+esc(g.loc):''}</span><span class="gwn">${wn.length?CROWN+esc(winNames(wn.map(x=>x.n)))+' <b>'+wn[0].t+'</b>':''}</span></summary>
       <div class="gb"><p class="gm">${esc(fdt(g.d,{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}${g.r?' · '+esc(t('games_r',{r:g.r})):''}${g.v&&VERS[g.v]?' · '+esc(vt(g.v)):''}</p>
       <ol class="gr">${ps.map((x,k)=>`<li class="${x.w?'gw':''}${x.o?' go':''}">${av(x.n,k)}<span>${esc(x.n)}${x.o?' ('+esc(t('out'))+')':''}</span><b>${x.t}</b></li>`).join('')}</ol>
       <label class="nm gp"><span aria-hidden="true">📍</span><input data-gl="${esc(g.id)}" value="${esc(g.loc||'')}" maxlength="40" placeholder="${esc(t('place_ph'))}" aria-label="${esc(t('games_loc'))}" autocomplete="off" enterkeyhint="done"></label>${delG===g.id?`<div class="ask"><span>${esc(t('g_del_q'))}</span><div class="tools"><button class="btn" data-gdel="${esc(g.id)}">${esc(t('g_del'))}</button><button class="ghost" data-gdelx="1">${esc(t('cancel'))}</button></div></div>`:`<div class="g2"><button class="ghost" data-hxs="${esc(g.id)}">${esc(t('hx_share1'))}</button><button class="ghost" data-gdelq="${esc(g.id)}">${esc(t('g_del'))}</button></div>`}</div></details>`}).join('')}</div>${G.length>10?`<button class="ghost" id="gamesmore">${esc(hallAll?t('games_less'):t('games_older',{n:G.length-10}))}</button>`:''}`:'';
@@ -877,6 +879,7 @@ $('inst').addEventListener('click',e=>{if(e.target===$('inst'))instClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('inst').hidden)instClose()});
 $('instnow').onclick=async()=>{const ev=instEvt;if(!ev)return;instEvt=null;try{ev.prompt();await ev.userChoice}catch(e){}instClose()};
 window.addEventListener('appinstalled',()=>{instEvt=null;$('instb').hidden=true});
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 let wl=null;
 async function wake(on){try{if(on&&!wl&&'wakeLock' in navigator&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const x=wl;wl=null;await x.release()}}catch(e){}}
 let playing=false;
@@ -966,7 +969,7 @@ async function shareImage(){
   x.save();x.translate(W/2-60,300);x.scale(5,5);x.fillStyle='#ffc23d';x.fill(new Path2D('M3 17h18l1.5-10-5.5 4L12 4 7 11 1.5 7Z'));x.restore();
   x.textAlign='center';x.fillStyle='#fff';
   const fit=(txt,max,size,weight)=>{let z=size;do{x.font=`${weight} ${z}px Outfit, Inter, system-ui, sans-serif`;z-=4}while(x.measureText(txt).width>max&&z>28);};
-  const wt=t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')});fit(wt,W-140,88,700);x.fillText(wt,W/2,530);
+  const wt=t('wins',{names:winNames(A.filter(i=>tot[i]===best).map(i=>S.players[i]))});fit(wt,W-140,88,700);x.fillText(wt,W/2,530);
   x.fillStyle='#d8cbe8';x.font='500 38px Inter, system-ui, sans-serif';x.fillText(t('winsw',{p:best,r:S.rounds.length}),W/2,600);
   let y=680;
   rank.forEach((r,k)=>{x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect(110,y,W-220,80,20);x.fill();
@@ -1073,7 +1076,7 @@ function renderPlay(){
   $('entry').hidden=done;
   if(final){
     const rank=S.players.map((p,i)=>({p,i,t:tot[i]})).sort((a,b)=>isOut(a.i)-isOut(b.i)||b.t-a.t);
-    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:A.filter(i=>tot[i]===best).map(i=>S.players[i]).join(' & ')}))}</div>${hasK('wchat')?`<div class="wchat">${esc(t('wchat'))}</div>`:''}<div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map((x,i)=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span>${rank.length>1&&i===rank.length-1?imgStk(stickerSrc('narr'),26,'stk xs'):''}<b>${x.t}</b></li>`).join('')}</ol><button class="btn" id="shareb" style="margin-top:18px;max-width:340px">${esc(t('share'))}</button><div class="endrow"><button class="ghost" id="rematchb">↻ ${esc(t('rematch'))}</button><button class="ghost" id="partyb">🎉 ${esc(t('party'))}</button></div></div>`+statsHTML(rank);
+    $('endbox').innerHTML=`<div class="end stars"><svg class="cr" viewBox="0 0 24 20" aria-hidden="true"><use href="#crown"/></svg><div class="big">${esc(t('wins',{names:winNames(A.filter(i=>tot[i]===best).map(i=>S.players[i]))}))}</div>${hasK('wchat')?`<div class="wchat">${esc(t('wchat'))}</div>`:''}<div class="sub">${esc(t('winsw',{p:best,r:S.rounds.length}))}</div><ol>${rank.map((x,i)=>`<li>${av(x.p,x.i)}<span>${esc(x.p)}${isOut(x.i)?' ('+esc(t('out'))+')':''}</span>${rank.length>1&&i===rank.length-1?imgStk(stickerSrc('narr'),26,'stk xs'):''}<b>${x.t}</b></li>`).join('')}</ol><button class="btn" id="shareb" style="margin-top:18px;max-width:340px">${esc(t('share'))}</button><div class="endrow"><button class="ghost" id="rematchb">↻ ${esc(t('rematch'))}</button><button class="ghost" id="partyb">🎉 ${esc(t('party'))}</button></div></div>`+statsHTML(rank);
   }else $('endbox').innerHTML='';
   renderDecide();
   if(!done){
